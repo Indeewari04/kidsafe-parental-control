@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0d17">
+  <title>KidSafe - Parent Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --primary-soft: rgba(124, 58, 237, .18);
+      --primary-text: #a78bfa;
+      --bg: #0d0d17;
+      --sidebar: #11111b;
+      --card: #161622;
+      --card-2: #1e1e2d;
+      --text: #ececf3;
+      --muted: #9a9ab0;
+      --faint: #6b6b80;
+      --border: #2a2a3c;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, .15);
+      --danger-text: #f87171;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, .15);
+      --success-text: #4ade80;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; }
+    h1, h2, h3 { margin: 0; }
+    a { color: var(--primary-text); }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .error { color: var(--danger-text); font-size: 14px; min-height: 20px; }
+    .ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; display: inline-block; vertical-align: middle; }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3a3a52; }
+
+    /* ---------- Buttons & inputs ---------- */
+    input, select {
+      font-family: inherit; font-size: 15px; padding: 11px 14px;
+      border: 1px solid var(--border); border-radius: 10px; background: var(--card-2); color: var(--text);
+      outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    input::placeholder { color: var(--faint); }
+    input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(124, 58, 237, .3); }
+    input:disabled { opacity: .4; }
+    .btn {
+      font-family: inherit; font-size: 15px; font-weight: 600; padding: 11px 20px;
+      border-radius: 10px; border: none; cursor: pointer; transition: background .15s, transform .1s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn.primary { background: var(--primary); color: white; box-shadow: 0 4px 14px rgba(124, 58, 237, .35); }
+    .btn.primary:hover { background: var(--primary-hover); }
+    .btn.full { width: 100%; }
+
+    /* ---------- Login page ---------- */
+    .login { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+    .loginBrand {
+      background: linear-gradient(145deg, #2e1065 0%, #5b21b6 55%, #7c3aed 100%);
+      color: white; padding: 56px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .loginBrand h1 { font-size: 38px; line-height: 1.2; font-weight: 800; margin: 32px 0 16px; max-width: 460px; }
+    .loginBrand p { opacity: .85; font-size: 17px; max-width: 420px; line-height: 1.6; }
+    .loginBrand ul { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 14px; }
+    .loginBrand li { display: flex; align-items: center; gap: 12px; font-size: 16px; }
+    .loginBrand li .ms { background: rgba(255, 255, 255, .15); padding: 8px; border-radius: 10px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; }
+    .logo .ms { font-size: 30px; }
+    .loginFormWrap { display: flex; align-items: center; justify-content: center; padding: 32px; background: var(--bg); }
+    .loginCard { width: 100%; max-width: 400px; }
+    .loginCard h2 { font-size: 28px; font-weight: 800; }
+    .loginCard p { margin: 8px 0 28px; }
+    .loginCard label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .loginCard input { width: 100%; margin-bottom: 18px; }
+    .switchMode { text-align: center; margin-top: 20px; font-size: 14px; color: var(--muted); }
+    .switchMode a { font-weight: 600; text-decoration: none; }
+
+    /* ---------- Layout ---------- */
+    .layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+    .sidebar {
+      background: var(--sidebar); border-right: 1px solid var(--border); padding: 24px 16px;
+      position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 24px;
+    }
+    .sidebar .logo { color: var(--primary-text); padding: 0 8px; }
+    .childPicker label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 0 8px 6px; }
+    .childPicker select { width: 100%; font-weight: 600; }
+    nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    nav a {
+      display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px;
+      color: #c4c4d4; text-decoration: none; font-weight: 500; transition: background .15s, color .15s;
+    }
+    nav a:hover { background: var(--card-2); color: var(--text); }
+    nav a.active { background: var(--primary-soft); color: var(--primary-text); font-weight: 600; }
+    .userBox { display: flex; align-items: center; gap: 10px; padding: 12px 8px 0; border-top: 1px solid var(--border); }
+    .avatar {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--primary); color: white;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;
+    }
+    #userEmail { flex: 1; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .iconBtn { background: none; border: none; cursor: pointer; color: var(--muted); padding: 6px; border-radius: 8px; }
+    .iconBtn:hover { background: var(--danger-soft); color: var(--danger-text); }
+
+    .content { padding: 32px; max-width: 1140px; width: 100%; }
+    section { scroll-margin-top: 24px; }
+
+    /* ---------- Page header ---------- */
+    .pageHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .pageHead h1 { font-size: 28px; font-weight: 800; }
+    .pageHead p { margin: 6px 0 0; }
+
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--card-2); color: var(--muted); }
+    .pill b { color: var(--text); }
+    .pill.on { background: var(--success-soft); color: var(--success-text); }
+    .pill.off { background: var(--danger-soft); color: var(--danger-text); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+
+    /* ---------- Stat cards ---------- */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; align-items: center; gap: 14px; }
+    .stat span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .stat b { font-size: 20px; font-weight: 700; }
+    .statIcon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .statIcon.c1 { background: var(--primary-soft); color: var(--primary-text); }
+    .statIcon.c2 { background: rgba(245, 158, 11, .15); color: #fbbf24; }
+    .statIcon.c3 { background: var(--danger-soft); color: var(--danger-text); }
+    .statIcon.c4 { background: var(--success-soft); color: var(--success-text); }
+
+    /* ---------- Cards ---------- */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+    .cardHead { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+    .cardTitle { display: flex; align-items: center; gap: 12px; }
+    .cardTitle h2 { font-size: 18px; font-weight: 700; }
+    .cardTitle p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    .iconBox { background: var(--primary-soft); color: var(--primary-text); padding: 10px; border-radius: 12px; }
+
+    #map { height: 420px; border-radius: 12px; z-index: 0; border: 1px solid var(--border); }
+    #chartBox { height: 380px; }
+
+    /* Leaflet map in dark mode */
+    .darkTiles { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.6); }
+    .leaflet-container { background: #1a1a26; font-family: inherit; }
+    .leaflet-bar a { background: var(--card-2); color: var(--text); border-bottom-color: var(--border); }
+    .leaflet-bar a:hover { background: var(--border); color: white; }
+    .leaflet-bar { border: 1px solid var(--border) !important; }
+    .leaflet-control-attribution { background: rgba(13, 13, 23, .7) !important; color: var(--muted) !important; }
+    .leaflet-control-attribution a { color: var(--primary-text) !important; }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--card-2); color: var(--text); }
+
+    /* ---------- Empty state ---------- */
+    .empty { text-align: center; padding: 48px 24px; }
+    .empty .ms { font-size: 56px; color: var(--primary-text); background: var(--primary-soft); padding: 20px; border-radius: 50%; }
+    .empty h2 { margin: 20px 0 8px; font-size: 22px; }
+    .empty p { margin: 0 0 24px; }
+
+    /* ---------- Add child form ---------- */
+    .formRow { display: flex; gap: 12px; flex-wrap: wrap; }
+    #linkCode { width: 170px; text-transform: uppercase; font-weight: 600; letter-spacing: .1em; }
+    #linkName { flex: 1; min-width: 180px; }
+    .statusMsg { margin: 12px 0 0; font-size: 14px; min-height: 20px; }
+
+    /* ---------- App table ---------- */
+    .searchBox { position: relative; margin-bottom: 16px; }
+    .searchBox .ms { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 20px; }
+    .searchBox input { width: 100%; padding-left: 40px; }
+    .tableWrap { max-height: 540px; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { position: sticky; top: 0; z-index: 1; background: var(--card-2); text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(255, 255, 255, .02); }
+    tr.blockedRow td { background: rgba(239, 68, 68, .07); }
+    .appCell { display: flex; align-items: center; gap: 12px; }
+    .appAvatar { width: 38px; height: 38px; border-radius: 10px; color: white; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .appName { font-weight: 600; }
+    .pkg { font-size: 12px; color: var(--faint); }
+    .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--danger-soft); color: var(--danger-text); margin-left: 6px; vertical-align: middle; }
+    .limitWrap { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+    .limitInput { width: 78px; padding: 7px 10px; font-size: 14px; }
+    .saved { font-size: 13px; color: var(--success-text); font-weight: 600; white-space: nowrap; }
+
+    /* ---------- Toggle switch ---------- */
+    .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; inset: 0; background: #3a3a50; border-radius: 999px; cursor: pointer; transition: .2s; }
+    .slider::before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; background: white; border-radius: 50%; transition: .2s; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+    .switch.danger input:checked + .slider { background: var(--danger); }
+    .switch.primary input:checked + .slider { background: var(--primary); }
+
+    /* ---------- Web filter ---------- */
+    .toggleCard { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; border: 1px solid var(--border); background: var(--card-2); border-radius: 12px; margin-bottom: 24px; }
+    .toggleCard b { display: block; margin-bottom: 2px; }
+    #siteInput { flex: 1; min-width: 200px; }
+    .siteList { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+    .siteChip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 999px; background: var(--danger-soft); color: var(--danger-text); font-weight: 600; font-size: 14px; border: 1px solid rgba(239, 68, 68, .25); }
+    .siteChip .ms { font-size: 18px; }
+    .chipRemove { background: rgba(255, 255, 255, .08); border: none; border-radius: 50%; width: 26px; height: 26px; cursor: pointer; color: var(--danger-text); display: flex; align-items: center; justify-content: center; }
+    .chipRemove:hover { background: rgba(239, 68, 68, .3); color: white; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 1000px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .login { grid-template-columns: 1fr; }
+      .loginBrand { padding: 40px 28px; }
+      .loginBrand h1 { font-size: 28px; }
+      .loginBrand ul { display: none; }
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: sticky; top: 0; z-index: 10; height: auto; padding: 12px 16px; gap: 12px; border-right: none; border-bottom: 1px solid var(--border); }
+      .sidebar .logo { display: none; }
+      nav { flex-direction: row; overflow-x: auto; gap: 6px; }
+      nav a { white-space: nowrap; padding: 8px 12px; font-size: 14px; }
+      .userBox { border-top: none; padding: 0; }
+      .content { padding: 20px 16px; }
+      .pageHead h1 { font-size: 22px; }
+    }
+    @media (max-width: 520px) {
+      .stats { grid-template-columns: 1fr; }
+      .hideMobile { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== LOGIN PAGE ===================== -->
+  <div id="loginView" class="login" style="display:none">
+    <div class="loginBrand">
+      <div class="logo"><span class="ms">shield_person</span> KidSafe</div>
+      <h1>Keep your child safe, online and offline.</h1>
+      <p>See where your child is, how they use their phone, and set healthy limits. All in one place.</p>
+      <ul>
+        <li><span class="ms">location_on</span> Live location on a map</li>
+        <li><span class="ms">bar_chart</span> Daily screen time report</li>
+        <li><span class="ms">block</span> App blocking and time limits</li>
+        <li><span class="ms">language</span> Safe web browsing</li>
+      </ul>
+    </div>
+
+    <div class="loginFormWrap">
+      <div class="loginCard">
+        <h2 id="formTitle">Welcome back</h2>
+        <p class="muted" id="formSubtitle">Log in to see your child's activity.</p>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com">
+
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="At least 6 characters">
+
+        <button id="submitBtn" class="btn primary full">Log in</button>
+        <p id="loginError" class="error"></p>
+
+        <div class="switchMode">
+          <span id="switchText">Don't have an account?</span>
+          <a href="#" id="switchLink">Create one</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <div id="appView" class="layout" style="display:none">
+
+    <aside class="sidebar">
+      <div class="logo"><span class="ms">shield_person</span> KidSafe</div>
+
+      <div class="childPicker" id="childPicker">
+        <label for="childSelect">Child</label>
+        <select id="childSelect"></select>
+      </div>
+
+      <nav id="nav">
+        <a href="#overview" class="active"><span class="ms">space_dashboard</span> Overview</a>
+        <a href="#location" class="needsDevice"><span class="ms">location_on</span> Location</a>
+        <a href="#screentime" class="needsDevice"><span class="ms">bar_chart</span> Screen time</a>
+        <a href="#apps" class="needsDevice"><span class="ms">apps</span> App controls</a>
+        <a href="#web" class="needsDevice"><span class="ms">language</span> Web filter</a>
+        <a href="#addChild"><span class="ms">person_add</span> Add child</a>
+      </nav>
+
+      <div class="userBox">
+        <div class="avatar" id="avatar">?</div>
+        <span id="userEmail" class="hideMobile"></span>
+        <button id="logoutBtn" class="iconBtn" title="Log out"><span class="ms">logout</span></button>
+      </div>
+    </aside>
+
+    <main class="content">
+
+      <!-- Overview -->
+      <section id="overview">
+        <div class="pageHead">
+          <div>
+            <h1 id="greeting">Hello!</h1>
+            <p class="muted" id="subGreeting">Here's how your child is doing today.</p>
+          </div>
+          <span id="onlinePill" class="pill" style="display:none"></span>
+        </div>
+
+        <div id="emptyState" class="card empty" style="display:none">
+          <span class="ms">smartphone</span>
+          <h2>No phone linked yet</h2>
+          <p class="muted">Install the KidSafe app on your child's phone, then link it using the code shown in the app.</p>
+          <a href="#addChild" class="btn primary"><span class="ms">person_add</span> Add your child's phone</a>
+        </div>
+
+        <div id="statsArea" class="stats" style="display:none">
+          <div class="stat">
+            <div class="statIcon c1"><span class="ms">location_on</span></div>
+            <div><span>Last seen</span><b id="statLastSeen">-</b></div>
+          </div>
+          <div class="stat">
+            <div class="statIcon c2"><span class="ms">schedule</span></div>
+            <div><span>Screen time today</span><b id="statScreen">-</b></div>
+          </div>
+          <div class="stat">
+            <div class="statIcon c3"><span class="ms">block</span></div>
+            <div><span>Apps controlled</span><b id="statApps">-</b></div>
+          </div>
+          <div class="stat">
+            <div class="statIcon c4"><span class="ms">verified_user</span></div>
+            <div><span>Web filter</span><b id="statWeb">-</b></div>
+          </div>
+        </div>
+      </section>
+
+      <div id="deviceArea" style="display:none">
+
+        <!-- Location -->
+        <section id="location" class="card">
+          <div class="cardHead">
+            <div class="cardTitle">
+              <span class="ms iconBox">location_on</span>
+              <div>
+                <h2>Location</h2>
+                <p>Last updated: <span id="lastSeen">-</span></p>
+              </div>
+            </div>
+            <span class="pill">Accuracy: <b id="accuracy">-</b></span>
+          </div>
+          <div id="map"></div>
+        </section>
+
+        <!-- Screen time -->
+        <section id="screentime" class="card">
+          <div class="cardHead">
+            <div class="cardTitle">
+              <span class="ms iconBox">bar_chart</span>
+              <div>
+                <h2>Screen time today</h2>
+                <p>Last updated: <span id="usageUpdated">-</span></p>
+              </div>
+            </div>
+            <span class="pill">Total: <b id="totalTime">-</b></span>
+          </div>
+          <p id="usageEmpty" class="muted">No screen time data yet today.</p>
+          <div id="chartBox"><canvas id="usageChart"></canvas></div>
+        </section>
+
+        <!-- App controls -->
+        <section id="apps" class="card">
+          <div class="cardHead">
+            <div class="cardTitle">
+              <span class="ms iconBox">apps</span>
+              <div>
+                <h2>App controls</h2>
+                <p>Block an app or set a daily limit in minutes (0 = no limit). Changes save automatically.</p>
+              </div>
+            </div>
+          </div>
+          <div class="searchBox">
+            <span class="ms">search</span>
+            <input id="appSearch" placeholder="Search apps...">
+          </div>
+          <p id="appsEmpty" class="muted">No apps found yet. Open the KidSafe app on your child's phone.</p>
+          <div class="tableWrap" id="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>App</th>
+                  <th>Used today</th>
+                  <th>Block</th>
+                  <th>Daily limit</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="appTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Web filter -->
+        <section id="web" class="card">
+          <div class="cardHead">
+            <div class="cardTitle">
+              <span class="ms iconBox">language</span>
+              <div>
+                <h2>Web filter</h2>
+                <p>Last changed: <span id="webUpdated">-</span></p>
+              </div>
+            </div>
+            <span id="webStatus" class="pill">-</span>
+          </div>
+
+          <div class="toggleCard">
+            <div>
+              <b>Block adult and harmful websites</b>
+              <span class="muted small">Uses Cloudflare for Families to block adult content and malware. Recommended.</span>
+            </div>
+            <label class="switch primary">
+              <input type="checkbox" id="blockAdult">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <b>Block a specific website</b>
+          <p class="muted small">For example tiktok.com. All its pages are blocked too.</p>
+          <div class="formRow">
+            <input id="siteInput" placeholder="e.g. tiktok.com">
+            <button id="addSiteBtn" class="btn primary"><span class="ms">add</span> Block website</button>
+          </div>
+          <p id="webSaved" class="statusMsg saved"></p>
+          <p id="noSites" class="muted small">No websites blocked yet.</p>
+          <ul id="siteList" class="siteList"></ul>
+        </section>
+      </div>
+
+      <!-- Add child -->
+      <section id="addChild" class="card">
+        <div class="cardHead">
+          <div class="cardTitle">
+            <span class="ms iconBox">person_add</span>
+            <div>
+              <h2>Add a child's phone</h2>
+              <p>Open the KidSafe app on your child's phone and type the device code shown there.</p>
+            </div>
+          </div>
+        </div>
+        <div class="formRow">
+          <input id="linkCode" placeholder="CODE" maxlength="6">
+          <input id="linkName" placeholder="Child's name, e.g. Nimal">
+          <button id="linkBtn" class="btn primary"><span class="ms">link</span> Link phone</button>
+        </div>
+        <p id="linkStatus" class="statusMsg muted"></p>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+      createUserWithEmailAndPassword, signOut
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore, doc, onSnapshot, setDoc, updateDoc, collection, query, where
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { firebaseConfig } from "./firebase-config.js";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const $ = (id) => document.getElementById(id);
+
+    // Dark colours for the chart
+    Chart.defaults.color = "#9a9ab0";
+    Chart.defaults.font.family = "Inter";
+
+    // ---------- State ----------
+    let currentUser = null;
+    let currentCode = null;
+    let children = [];
+
+    let map = null;
+    let marker = null;
+    let circle = null;
+    let firstUpdate = true;
+    let usageChart = null;
+    let lastLocationTime = null;
+
+    let installedApps = [];
+    let rules = {};
+    let usageToday = {};
+    let webRules = { blockAdult: true, blockedSites: [] };
+
+    let stopChildren = null;
+    let stopDevice = null;
+    let stopUsage = null;
+
+    // ---------- Helpers ----------
+    function todayKey() {
+      const d = new Date();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return d.getFullYear() + "-" + month + "-" + day;
+    }
+
+    function formatMinutes(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return h > 0 ? h + "h " + m + "m" : m + "m";
+    }
+
+    function timeAgo(ms) {
+      const sec = Math.floor((Date.now() - ms) / 1000);
+      if (sec < 60) return "Just now";
+      const min = Math.floor(sec / 60);
+      if (min < 60) return min + " min ago";
+      const hrs = Math.floor(min / 60);
+      if (hrs < 24) return hrs + " hr ago";
+      return Math.floor(hrs / 24) + " days ago";
+    }
+
+    const appColors = ["#7c3aed", "#0ea5e9", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899", "#14b8a6"];
+    function colorFor(text) {
+      let sum = 0;
+      for (const ch of text) sum += ch.charCodeAt(0);
+      return appColors[sum % appColors.length];
+    }
+
+    function loginErrorMessage(e) {
+      switch (e.code) {
+        case "auth/invalid-email": return "Please enter a valid email address.";
+        case "auth/invalid-credential":
+        case "auth/wrong-password":
+        case "auth/user-not-found": return "Wrong email or password.";
+        case "auth/email-already-in-use": return "An account with this email already exists. Please log in.";
+        case "auth/weak-password": return "Password must have at least 6 characters.";
+        case "auth/missing-password": return "Please enter a password.";
+        default: return "Error: " + e.message;
+      }
+    }
+
+    // ===================== LOGIN / SIGN UP =====================
+    let signUpMode = false;
+
+    function updateLoginForm() {
+      $("formTitle").textContent = signUpMode ? "Create your account" : "Welcome back";
+      $("formSubtitle").textContent = signUpMode
+        ? "Start keeping your child safe in a few minutes."
+        : "Log in to see your child's activity.";
+      $("submitBtn").textContent = signUpMode ? "Create account" : "Log in";
+      $("switchText").textContent = signUpMode ? "Already have an account?" : "Don't have an account?";
+      $("switchLink").textContent = signUpMode ? "Log in" : "Create one";
+      $("loginError").textContent = "";
+    }
+
+    $("switchLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      signUpMode = !signUpMode;
+      updateLoginForm();
+    });
+
+    $("submitBtn").addEventListener("click", async () => {
+      $("loginError").textContent = "";
+      const email = $("email").value.trim();
+      const password = $("password").value;
+      try {
+        if (signUpMode) await createUserWithEmailAndPassword(auth, email, password);
+        else await signInWithEmailAndPassword(auth, email, password);
+      } catch (e) {
+        $("loginError").textContent = loginErrorMessage(e);
+      }
+    });
+
+    $("password").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("submitBtn").click();
+    });
+
+    $("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        currentUser = user;
+        $("loginView").style.display = "none";
+        $("appView").style.display = "grid";
+        $("userEmail").textContent = user.email;
+        $("avatar").textContent = (user.email || "?")[0].toUpperCase();
+        listenChildren(user.uid);
+      } else {
+        if (currentUser) {
+          location.reload();
+          return;
+        }
+        $("loginView").style.display = "grid";
+        $("appView").style.display = "none";
+      }
+    });
+
+    // ===================== SIDEBAR NAV =====================
+    function setActive(id) {
+      document.querySelectorAll("#nav a").forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    document.querySelectorAll("main section[id]").forEach(s => observer.observe(s));
+
+    function showDeviceNav(show) {
+      document.querySelectorAll("#nav a.needsDevice").forEach(a => {
+        a.style.display = show ? "" : "none";
+      });
+    }
+
+    // ===================== CHILDREN =====================
+    function listenChildren(uid) {
+      if (stopChildren) stopChildren();
+
+      const q = query(collection(db, "devices"), where("parentUid", "==", uid));
+      stopChildren = onSnapshot(q, (snap) => {
+        children = snap.docs.map(d => ({ code: d.id, name: d.data().childName || d.id }));
+        const select = $("childSelect");
+        select.innerHTML = "";
+
+        if (children.length === 0) {
+          currentCode = null;
+          $("childPicker").style.display = "none";
+          $("emptyState").style.display = "block";
+          $("statsArea").style.display = "none";
+          $("deviceArea").style.display = "none";
+          $("onlinePill").style.display = "none";
+          $("greeting").textContent = "Welcome to KidSafe!";
+          $("subGreeting").textContent = "Let's get started by linking your child's phone.";
+          showDeviceNav(false);
+          return;
+        }
+
+        $("childPicker").style.display = "block";
+        $("emptyState").style.display = "none";
+        showDeviceNav(true);
+
+        children.forEach(c => {
+          const option = document.createElement("option");
+          option.value = c.code;
+          option.textContent = c.name;
+          select.appendChild(option);
+        });
+
+        const saved = localStorage.getItem("kidsafe_code");
+        let pick = children[0].code;
+        if (currentCode && children.some(c => c.code === currentCode)) pick = currentCode;
+        else if (saved && children.some(c => c.code === saved)) pick = saved;
+
+        select.value = pick;
+        if (pick !== currentCode) openDevice(pick);
+        else updateGreeting();
+      }, (err) => {
+        $("linkStatus").textContent = "Error: " + err.message;
+      });
+    }
+
+    $("childSelect").addEventListener("change", (e) => openDevice(e.target.value));
+
+    function updateGreeting() {
+      const child = children.find(c => c.code === currentCode);
+      const name = child ? child.name : "your child";
+      const hour = new Date().getHours();
+      const hello = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+      $("greeting").textContent = hello + "!";
+      $("subGreeting").textContent = "Here's how " + name + " is doing today.";
+    }
+
+    $("linkBtn").addEventListener("click", async () => {
+      const code = $("linkCode").value.trim().toUpperCase();
+      const name = $("linkName").value.trim();
+      const status = $("linkStatus");
+      status.className = "statusMsg error";
+
+      if (code.length !== 6) { status.textContent = "The code must have 6 characters."; return; }
+      if (!name) { status.textContent = "Please enter your child's name."; return; }
+
+      status.className = "statusMsg muted";
+      status.textContent = "Linking...";
+      try {
+        await updateDoc(doc(db, "devices", code), { parentUid: currentUser.uid, childName: name });
+        status.className = "statusMsg saved";
+        status.textContent = name + "'s phone was linked successfully!";
+        $("linkCode").value = "";
+        $("linkName").value = "";
+        localStorage.setItem("kidsafe_code", code);
+        openDevice(code);
+        location.hash = "#overview";
+      } catch (e) {
+        status.className = "statusMsg error";
+        status.textContent = "Could not link this phone. Please check the code. " +
+          "The phone may already be linked to another parent.";
+      }
+    });
+
+    // ===================== ONE CHILD'S DATA =====================
+    function initMap() {
+      if (map) return;
+      map = L.map("map").setView([7.8731, 80.7718], 7);
+      // OpenStreetMap, made dark with a CSS filter (no API key needed)
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 19,
+        className: "darkTiles"
+      }).addTo(map);
+    }
+
+    function resetDeviceView() {
+      lastLocationTime = null;
+      $("statLastSeen").textContent = "-";
+      $("statScreen").textContent = "-";
+      $("statApps").textContent = "-";
+      $("statWeb").textContent = "-";
+      $("lastSeen").textContent = "-";
+      $("accuracy").textContent = "-";
+      $("onlinePill").style.display = "none";
+      if (marker) { map.removeLayer(marker); marker = null; }
+      if (circle) { map.removeLayer(circle); circle = null; }
+    }
+
+    function openDevice(code) {
+      if (stopDevice) stopDevice();
+      if (stopUsage) stopUsage();
+
+      currentCode = code;
+      firstUpdate = true;
+      localStorage.setItem("kidsafe_code", code);
+      $("childSelect").value = code;
+      updateGreeting();
+
+      $("statsArea").style.display = "grid";
+      $("deviceArea").style.display = "block";
+      initMap();
+      resetDeviceView();
+      setTimeout(() => map.invalidateSize(), 100);
+
+      stopDevice = onSnapshot(doc(db, "devices", code), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+
+        if (data.lastLocation) showLocation(data.lastLocation);
+
+        installedApps = data.installedApps || [];
+        rules = data.rules || {};
+        renderApps();
+
+        webRules = data.webRules || { blockAdult: true, blockedSites: [] };
+        if (!webRules.blockedSites) webRules.blockedSites = [];
+        showWebStatus(data);
+        renderWeb();
+      });
+
+      stopUsage = onSnapshot(doc(db, "devices", code, "usage", todayKey()), (snap) => {
+        const data = snap.exists() ? snap.data() : null;
+        showUsage(data);
+
+        usageToday = {};
+        if (data && data.apps) {
+          data.apps.forEach(a => { usageToday[a.package] = a.minutes; });
+        }
+        renderApps();
+      });
+    }
+
+    // ---------- Location ----------
+    function showLocation(loc) {
+      const pos = [loc.lat, loc.lng];
+
+      if (!marker) {
+        marker = L.marker(pos).addTo(map).bindPopup("Your child is here");
+        circle = L.circle(pos, { radius: loc.accuracy, color: "#8b5cf6", fillColor: "#7c3aed", fillOpacity: 0.2, weight: 2 }).addTo(map);
+      } else {
+        marker.setLatLng(pos);
+        circle.setLatLng(pos).setRadius(loc.accuracy);
+      }
+
+      if (firstUpdate) {
+        map.setView(pos, 16);
+        firstUpdate = false;
+      }
+
+      lastLocationTime = loc.time;
+      $("lastSeen").textContent = new Date(loc.time).toLocaleString();
+      $("accuracy").textContent = Math.round(loc.accuracy) + " m";
+      updateLastSeen();
+    }
+
+    function updateLastSeen() {
+      if (!lastLocationTime) return;
+      $("statLastSeen").textContent = timeAgo(lastLocationTime);
+
+      const pill = $("onlinePill");
+      pill.style.display = "inline-flex";
+      const online = Date.now() - lastLocationTime < 5 * 60 * 1000;
+      pill.className = online ? "pill on" : "pill";
+      pill.innerHTML = "";
+      const dot = document.createElement("span");
+      dot.className = "dot";
+      pill.append(dot, online ? "Online" : "Offline");
+    }
+    setInterval(updateLastSeen, 30000);
+
+    // ---------- Screen time ----------
+    function showUsage(data) {
+      if (!data || !data.apps || data.apps.length === 0) {
+        $("usageEmpty").style.display = "block";
+        $("chartBox").style.display = "none";
+        $("totalTime").textContent = "-";
+        $("usageUpdated").textContent = "-";
+        $("statScreen").textContent = "0m";
+        return;
+      }
+
+      $("usageEmpty").style.display = "none";
+      $("chartBox").style.display = "block";
+
+      $("totalTime").textContent = formatMinutes(data.totalMinutes);
+      $("statScreen").textContent = formatMinutes(data.totalMinutes);
+      $("usageUpdated").textContent = new Date(data.updatedAt).toLocaleTimeString();
+
+      const topApps = data.apps.slice(0, 10);
+      const labels = topApps.map(a => a.name);
+      const values = topApps.map(a => a.minutes);
+
+      if (!usageChart) {
+        usageChart = new Chart($("usageChart"), {
+          type: "bar",
+          data: {
+            labels: labels,
+            datasets: [{
+              label: "Minutes",
+              data: values,
+              backgroundColor: "#7c3aed",
+              hoverBackgroundColor: "#a78bfa",
+              borderRadius: 8,
+              barThickness: 22
+            }]
+          },
+          options: {
+            indexAxis: "y",
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: "#1e1e2d",
+                borderColor: "#2a2a3c",
+                borderWidth: 1,
+                titleColor: "#ececf3",
+                bodyColor: "#c4c4d4",
+                callbacks: { label: (ctx) => " " + formatMinutes(ctx.raw) }
+              }
+            },
+            scales: {
+              x: { grid: { color: "#262636" }, border: { color: "#2a2a3c" }, title: { display: true, text: "Minutes" } },
+              y: { grid: { display: false }, border: { color: "#2a2a3c" }, ticks: { color: "#ececf3", font: { weight: 600 } } }
+            }
+          }
+        });
+      } else {
+        usageChart.data.labels = labels;
+        usageChart.data.datasets[0].data = values;
+        usageChart.update();
+      }
+    }
+
+    // ---------- App controls ----------
+    function updateAppsStat() {
+      const count = Object.values(rules).filter(r => r.blocked || r.limitMinutes > 0).length;
+      $("statApps").textContent = count === 1 ? "1 app" : count + " apps";
+    }
+
+    function renderApps() {
+      updateAppsStat();
+
+      const tbody = $("appTable");
+      if (tbody.contains(document.activeElement)) return;
+
+      const search = $("appSearch").value.trim().toLowerCase();
+
+      if (installedApps.length === 0) {
+        $("appsEmpty").style.display = "block";
+        $("tableWrap").style.display = "none";
+        return;
+      }
+      $("appsEmpty").style.display = "none";
+      $("tableWrap").style.display = "block";
+
+      const list = installedApps
+        .filter(a => a.name.toLowerCase().includes(search) || a.package.toLowerCase().includes(search))
+        .sort((a, b) => {
+          const diff = (usageToday[b.package] || 0) - (usageToday[a.package] || 0);
+          return diff !== 0 ? diff : a.name.localeCompare(b.name);
+        });
+
+      tbody.innerHTML = "";
+
+      list.forEach(appInfo => {
+        const pkg = appInfo.package;
+        const rule = rules[pkg] || { blocked: false, limitMinutes: 0 };
+        const used = usageToday[pkg] || 0;
+
+        const tr = document.createElement("tr");
+        if (rule.blocked) tr.className = "blockedRow";
+
+        const nameTd = document.createElement("td");
+        const cell = document.createElement("div");
+        cell.className = "appCell";
+        const avatar = document.createElement("div");
+        avatar.className = "appAvatar";
+        avatar.style.background = colorFor(pkg);
+        avatar.textContent = (appInfo.name[0] || "?").toUpperCase();
+        const textBox = document.createElement("div");
+        const nameDiv = document.createElement("div");
+        nameDiv.className = "appName";
+        nameDiv.textContent = appInfo.name;
+        if (!rule.blocked && rule.limitMinutes > 0 && used >= rule.limitMinutes) {
+          const badge = document.createElement("span");
+          badge.className = "badge";
+          badge.textContent = "Limit reached";
+          nameDiv.appendChild(badge);
+        }
+        const pkgDiv = document.createElement("div");
+        pkgDiv.className = "pkg";
+        pkgDiv.textContent = pkg;
+        textBox.append(nameDiv, pkgDiv);
+        cell.append(avatar, textBox);
+        nameTd.appendChild(cell);
+
+        const usedTd = document.createElement("td");
+        usedTd.textContent = used > 0 ? formatMinutes(used) : "-";
+
+        const blockTd = document.createElement("td");
+        const sw = document.createElement("label");
+        sw.className = "switch danger";
+        const blockBox = document.createElement("input");
+        blockBox.type = "checkbox";
+        blockBox.checked = rule.blocked;
+        const slider = document.createElement("span");
+        slider.className = "slider";
+        sw.append(blockBox, slider);
+        blockTd.appendChild(sw);
+
+        const limitTd = document.createElement("td");
+        const limitWrap = document.createElement("div");
+        limitWrap.className = "limitWrap";
+        const limitInput = document.createElement("input");
+        limitInput.type = "number";
+        limitInput.min = "0";
+        limitInput.step = "5";
+        limitInput.className = "limitInput";
+        limitInput.value = rule.limitMinutes || 0;
+        limitInput.disabled = rule.blocked;
+        limitWrap.append(limitInput, "min");
+        limitTd.appendChild(limitWrap);
+
+        const savedTd = document.createElement("td");
+        savedTd.className = "saved";
+
+        const save = async () => {
+          const newRule = {
+            name: appInfo.name,
+            blocked: blockBox.checked,
+            limitMinutes: Math.max(0, parseInt(limitInput.value) || 0)
+          };
+          savedTd.textContent = "Saving...";
+          try {
+            await setDoc(doc(db, "devices", currentCode), { rules: { [pkg]: newRule } }, { merge: true });
+            savedTd.textContent = "Saved ✓";
+            setTimeout(() => { savedTd.textContent = ""; }, 2000);
+          } catch (e) {
+            savedTd.textContent = "Error";
+          }
+          blockBox.blur();
+          limitInput.blur();
+        };
+
+        blockBox.addEventListener("change", save);
+        limitInput.addEventListener("change", save);
+
+        tr.append(nameTd, usedTd, blockTd, limitTd, savedTd);
+        tbody.appendChild(tr);
+      });
+    }
+
+    $("appSearch").addEventListener("input", renderApps);
+
+    // ---------- Web filter ----------
+    function showWebStatus(data) {
+      const on = !!data.webFilterActive;
+
+      const pill = $("webStatus");
+      pill.className = on ? "pill on" : "pill off";
+      pill.innerHTML = "";
+      const dot = document.createElement("span");
+      dot.className = "dot";
+      pill.append(dot, on ? "Active on phone" : "Turned off on phone");
+
+      const stat = $("statWeb");
+      stat.textContent = on ? "ON" : "OFF";
+      stat.style.color = on ? "var(--success-text)" : "var(--danger-text)";
+
+      $("webUpdated").textContent = data.webFilterUpdatedAt
+        ? new Date(data.webFilterUpdatedAt).toLocaleString()
+        : "-";
+    }
+
+    function renderWeb() {
+      $("blockAdult").checked = webRules.blockAdult !== false;
+
+      const list = $("siteList");
+      list.innerHTML = "";
+      $("noSites").style.display = webRules.blockedSites.length === 0 ? "block" : "none";
+
+      webRules.blockedSites.forEach(site => {
+        const li = document.createElement("li");
+        li.className = "siteChip";
+
+        const icon = document.createElement("span");
+        icon.className = "ms";
+        icon.textContent = "block";
+
+        const text = document.createElement("span");
+        text.textContent = site;
+
+        const btn = document.createElement("button");
+        btn.className = "chipRemove";
+        btn.title = "Unblock";
+        const x = document.createElement("span");
+        x.className = "ms";
+        x.textContent = "close";
+        btn.appendChild(x);
+        btn.addEventListener("click", () => {
+          saveWeb({
+            blockAdult: webRules.blockAdult !== false,
+            blockedSites: webRules.blockedSites.filter(s => s !== site)
+          });
+        });
+
+        li.append(icon, text, btn);
+        list.appendChild(li);
+      });
+    }
+
+    async function saveWeb(newRules) {
+      const msg = $("webSaved");
+      msg.className = "statusMsg muted";
+      msg.textContent = "Saving...";
+      try {
+        await setDoc(doc(db, "devices", currentCode), { webRules: newRules }, { merge: true });
+        msg.className = "statusMsg saved";
+        msg.textContent = "Saved ✓";
+        setTimeout(() => { msg.textContent = ""; }, 2000);
+      } catch (e) {
+        msg.className = "statusMsg error";
+        msg.textContent = "Error: " + e.message;
+      }
+    }
+
+    function cleanSite(text) {
+      return text.trim().toLowerCase()
+        .replace(/^https?:\/\//, "")
+        .replace(/^www\./, "")
+        .split("/")[0]
+        .split(":")[0];
+    }
+
+    $("addSiteBtn").addEventListener("click", () => {
+      const msg = $("webSaved");
+      const site = cleanSite($("siteInput").value);
+      if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(site)) {
+        msg.className = "statusMsg error";
+        msg.textContent = "Please enter a valid website, e.g. tiktok.com";
+        return;
+      }
+      if (webRules.blockedSites.includes(site)) {
+        msg.className = "statusMsg error";
+        msg.textContent = site + " is already blocked.";
+        return;
+      }
+      $("siteInput").value = "";
+      saveWeb({
+        blockAdult: webRules.blockAdult !== false,
+        blockedSites: [...webRules.blockedSites, site]
+      });
+    });
+
+    $("siteInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("addSiteBtn").click();
+    });
+
+    $("blockAdult").addEventListener("change", (e) => {
+      saveWeb({ blockAdult: e.target.checked, blockedSites: webRules.blockedSites });
+    });
+  </script>
+</body>
+</html>

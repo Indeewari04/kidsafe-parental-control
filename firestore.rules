@@ -1,0 +1,78 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /devices/{code} {
+
+      function isChild() {
+        return resource.data.get('childUid', null) == request.auth.uid;
+      }
+
+      function isParent() {
+        return resource.data.get('parentUid', null) == request.auth.uid;
+      }
+
+      function unchanged(f) {
+        return request.resource.data.get(f, null) == resource.data.get(f, null);
+      }
+
+      // Read one device: only its child phone or its linked parent
+      allow get: if signedIn() && (resource == null || isChild() || isParent());
+
+      // List devices: a parent can only list their own children
+      allow list: if signedIn() && resource.data.parentUid == request.auth.uid;
+
+      // A child phone creates its own device document
+      allow create: if signedIn()
+        && request.resource.data.childUid == request.auth.uid
+        && !('parentUid' in request.resource.data)
+        && !('rules' in request.resource.data)
+        && !('webRules' in request.resource.data);
+
+      allow update: if signedIn() && (
+        // 1. Child phone updates its own data, but cannot change parent fields
+        (
+          (isChild() || resource.data.get('childUid', null) == null)
+          && request.resource.data.childUid == request.auth.uid
+          && unchanged('parentUid')
+          && unchanged('rules')
+          && unchanged('webRules')
+          && unchanged('childName')
+        )
+        ||
+        // 2. A parent links a phone that has no parent yet
+        (
+          resource.data.get('parentUid', null) == null
+          && request.resource.data.parentUid == request.auth.uid
+          && unchanged('childUid')
+        )
+        ||
+        // 3. The linked parent changes rules, web rules or the child's name
+        (
+          isParent()
+          && unchanged('childUid')
+          && unchanged('parentUid')
+        )
+      );
+
+      // Locations and screen time (sub-collections)
+      match /{sub}/{docId} {
+        function device() {
+          return get(/databases/$(database)/documents/devices/$(code)).data;
+        }
+
+        allow read: if signedIn() && (
+          device().get('parentUid', null) == request.auth.uid ||
+          device().get('childUid', null) == request.auth.uid
+        );
+
+        allow write: if signedIn() && device().get('childUid', null) == request.auth.uid;
+      }
+    }
+  }
+}

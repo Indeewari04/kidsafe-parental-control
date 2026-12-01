@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "370996866303",
+    "project_id": "kid-safe-8581f",
+    "storage_bucket": "kid-safe-8581f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:370996866303:android:833329b09398f5c090b0ca",
+        "android_client_info": {
+          "package_name": "lk.kidsafe.child"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBVHNm9l8vKvSpQ7h7SG7y7mYlqKsI-vuo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,13 @@
+# Windows / Mac
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+
+# Android build files (extra safety)
+child-app/build/
+child-app/app/build/
+child-app/.gradle/
+child-app/local.properties
