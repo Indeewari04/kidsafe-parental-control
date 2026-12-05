@@ -29,10 +29,13 @@ class LocationService : Service() {
     private val handler = Handler(Looper.getMainLooper())
     private var started = false
 
+    // The last location saved in the history
+    private var lastSaved: android.location.Location? = null
+
     // Sends screen time every 1 minute (for testing)
     private val usageTask = object : Runnable {
         override fun run() {
-            Thread { UsageHelper.upload(this@LocationService) }.start()
+            Thread { UsageHelper.upload(this@LocationService); StatusReporter.report(this@LocationService) }.start()
             handler.postDelayed(this, 60_000L)
         }
     }
@@ -59,8 +62,18 @@ class LocationService : Service() {
                 hashMapOf("childUid" to uid, "lastLocation" to data),
                 SetOptions.merge()
             )
-            // Save location history
-            deviceDoc.collection("locations").add(data)
+            // Save location history only when the child moved 25 m or 5 minutes passed.
+            // This keeps the database small but still draws a good path.
+            val prev = lastSaved
+            val moved = prev == null || location.distanceTo(prev) >= 25f
+            val longTime = prev == null || location.time - prev.time >= 5 * 60_000L
+            if (location.accuracy <= 100f && (moved || longTime)) {
+                deviceDoc.collection("locations").add(data)
+                lastSaved = location
+            }
+
+            // Arrived at or left a safe zone?
+            SafeZones.check(this@LocationService, location)
         }
     }
 
@@ -99,7 +112,7 @@ class LocationService : Service() {
             .addOnCompleteListener { startTracking() }
     }
 
-    // Step 3: start location, screen time and app blocking
+    // Step 3: start location, screen time, app blocking and safe zones
     private fun startTracking() {
         // Get location every 1 minute (for testing)
         val request = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 60_000L)
@@ -117,6 +130,7 @@ class LocationService : Service() {
         handler.post(usageTask)
 
         AppBlocker.start(this)
+        SafeZones.start(this)
     }
 
     // Shows a permanent notification so the child knows tracking is on
@@ -143,6 +157,7 @@ class LocationService : Service() {
 
     override fun onDestroy() {
         AppBlocker.stop()
+        SafeZones.stop()
         handler.removeCallbacksAndMessages(null)
         locationClient.removeLocationUpdates(callback)
         super.onDestroy()

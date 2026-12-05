@@ -93,7 +93,7 @@
     .heroTop { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
     .who { display: flex; align-items: center; gap: 12px; }
     .who small { display: block; opacity: .85; font-size: 13px; }
-    .who b { font-size: 18px; font-weight: 800; }
+    .who b { font-size: 20px; font-weight: 900; }
     .avatar { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; color: white; font-size: 18px; flex-shrink: 0; }
     .avatar.parent { background: rgba(255, 255, 255, .25); border: 2px solid rgba(255, 255, 255, .6); }
 
@@ -183,6 +183,40 @@
     .locBtns { display: flex; gap: 10px; }
     .locBtns .btn { padding: 14px; }
     .locBtns .roundBtn { width: 52px; height: 52px; flex-shrink: 0; border-radius: 16px; }
+    .pathRow { display: flex; gap: 6px; margin-bottom: 12px; }
+    .pathRow button { flex: 1; padding: 9px 4px; border-radius: 12px; background: var(--soft-2); color: var(--muted); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .pathRow button .ms { font-size: 17px; }
+    .pathRow button.active { background: var(--soft); color: var(--p); box-shadow: inset 0 0 0 1.5px var(--p-light); }
+    .pathInfo { font-size: 12px; font-weight: 800; color: var(--p-dark); background: var(--soft-2); border-radius: 12px; padding: 8px 12px; margin: -4px 0 12px; display: flex; align-items: center; gap: 6px; }
+    .pathInfo .ms { font-size: 16px; color: var(--p); }
+    .zoneTag { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 800; color: var(--p); background: var(--soft); padding: 2px 8px 2px 5px; border-radius: 99px; margin-left: 4px; vertical-align: 1px; }
+    .zoneTag .ms { font-size: 14px; }
+    .zoneLabel { background: white; color: var(--p-dark); font-weight: 900; font-size: 12px; padding: 4px 10px 4px 6px; border-radius: 99px; box-shadow: var(--shadow-sm); white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; transform: translate(-50%, -50%); position: absolute; }
+    .zoneLabel .ms { font-size: 15px; color: var(--p); }
+    .startDot { width: 14px; height: 14px; border-radius: 50%; background: white; border: 4px solid var(--p); box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+
+    /* Place a new safe zone */
+    .placePin { position: absolute; left: 50%; top: 38%; z-index: 600; transform: translate(-50%, -100%); pointer-events: none; color: var(--p); filter: drop-shadow(0 6px 10px rgba(76, 29, 149, .4)); }
+    .placePin .ms { font-size: 52px; }
+    .placeCard { position: absolute; left: 14px; right: 14px; bottom: 104px; z-index: 500; background: white; border-radius: 26px; padding: 16px; box-shadow: var(--shadow); }
+    .placeCard h3 { font-size: 17px; font-weight: 900; }
+    .placeCard > p { color: var(--muted); font-size: 13px; margin: 2px 0 12px; }
+    .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .presets button { font-size: 12px; font-weight: 800; padding: 6px 10px 6px 7px; border-radius: 99px; background: var(--soft-2); color: var(--p-dark); display: inline-flex; align-items: center; gap: 3px; }
+    .presets button .ms { font-size: 15px; color: var(--p); }
+    .placeCard .field { margin-bottom: 10px; }
+    .radiusRow { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 13px; font-weight: 800; color: var(--muted); }
+    .radiusRow input { flex: 1; accent-color: var(--p); }
+    .radiusRow b { color: var(--p); min-width: 52px; text-align: right; }
+
+    /* Safe zone list */
+    .zoneItem { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 18px; background: var(--soft-2); margin-bottom: 10px; width: 100%; text-align: left; }
+    .zoneItem .mIcon { width: 42px; height: 42px; border-radius: 14px; background: var(--grad); color: white; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .zoneItem .mText { flex: 1; min-width: 0; }
+    .zoneItem b { display: block; font-weight: 900; }
+    .zoneItem small { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .zoneItem .del { width: 36px; height: 36px; border-radius: 50%; background: white; color: var(--p); display: flex; align-items: center; justify-content: center; }
+    .zoneItem .del .ms { font-size: 20px; }
     .noDevice { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 400; background: var(--bg); }
 
     /* ---------- Controls ---------- */
@@ -190,6 +224,38 @@
     .seg button { flex: 1; padding: 12px; border-radius: 99px; font-weight: 800; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 6px; }
     .seg button.active { background: var(--grad); color: white; box-shadow: 0 6px 14px rgba(124, 58, 237, .3); }
     .pad { padding: 0 18px; }
+    .seg button { padding: 12px 6px; font-size: 14px; gap: 4px; }
+    .seg button .ms { font-size: 19px; }
+
+    /* Schedules */
+    .schedHead { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .schedIcon { width: 44px; height: 44px; border-radius: 14px; background: var(--soft); color: var(--p); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .schedCard .nowChip { margin-top: 6px; }
+    .timeRow { display: flex; gap: 10px; margin: 16px 0 12px; }
+    .timeBox { flex: 1; background: var(--soft-2); border-radius: 16px; padding: 10px 14px; display: block; }
+    .timeBox small { display: block; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .timeBox input { border: none; background: none; font-family: inherit; font-size: 19px; font-weight: 900; color: var(--text); width: 100%; outline: none; padding: 2px 0 0; }
+    .days { display: flex; justify-content: space-between; gap: 4px; }
+    .days button { width: 38px; height: 38px; border-radius: 50%; background: var(--soft-2); color: var(--muted); font-weight: 900; font-size: 13px; }
+    .days button.on { background: var(--grad); color: white; box-shadow: 0 4px 10px rgba(124, 58, 237, .3); }
+    .schedCard.off .timeRow, .schedCard.off .days { opacity: .4; pointer-events: none; }
+    .smallNote { color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: -4px; }
+
+    /* Time requests */
+    .reqItem { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .reqItem:last-child { border-bottom: none; padding-bottom: 2px; }
+    .reqItem .appMid small { display: block; color: var(--muted); font-size: 12px; font-weight: 700; margin-top: 2px; }
+    .reqBtns { display: flex; gap: 8px; margin-top: 10px; }
+    .reqBtns button { flex: 1; padding: 10px; border-radius: 12px; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .reqBtns button .ms { font-size: 18px; }
+    .reqBtns .no { background: var(--soft-2); color: var(--muted); }
+    .reqBtns .yes { background: var(--grad); color: white; box-shadow: 0 6px 14px rgba(124, 58, 237, .3); }
+
+    /* Choose apps sheet */
+    .pickRow { display: flex; align-items: center; gap: 12px; padding: 8px 2px; }
+    .pickRow .appIcon { width: 40px; height: 40px; border-radius: 12px; font-size: 16px; }
+    .pickRow b { flex: 1; min-width: 0; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #pickList { max-height: 46vh; overflow-y: auto; margin-bottom: 16px; }
     .search { margin-bottom: 14px; background: white; border-color: transparent; box-shadow: var(--shadow-sm); }
 
     .appPill { position: relative; width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 99px; background: white; box-shadow: var(--shadow-sm); margin-bottom: 10px; overflow: hidden; text-align: left; }
@@ -275,6 +341,120 @@
     .codeInput input { text-transform: uppercase; letter-spacing: .3em; font-weight: 900; font-size: 20px; text-align: center; }
     .sheetMsg { text-align: center; font-size: 14px; min-height: 20px; margin-top: 12px; font-weight: 700; }
 
+    /* ---------- Profile photos ---------- */
+    .profileHero > * { position: relative; z-index: 1; }
+    .bigAvatarWrap { position: relative; width: 96px; height: 96px; margin: 6px auto 12px; display: block; }
+    .bigAvatarWrap .bigAvatar { margin: 0; }
+    .editBadge { position: absolute; right: -2px; bottom: 0; width: 32px; height: 32px; border-radius: 50%; background: white; color: var(--p); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
+    .editBadge .ms { font-size: 18px; }
+    .editChip { margin-top: 14px; background: rgba(255, 255, 255, .2); color: white; padding: 8px 14px; }
+    .photoPick { position: relative; width: 124px; height: 124px; margin: 6px auto 8px; }
+    .photoBig { width: 124px; height: 124px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: 900; color: white; background: var(--grad); box-shadow: var(--shadow); border: 4px solid white; }
+    .photoBtn { position: absolute; right: 0; bottom: 4px; width: 42px; height: 42px; border-radius: 50%; background: var(--grad); color: white; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(124, 58, 237, .35); cursor: pointer; border: 3px solid white; }
+    .photoBtn .ms { font-size: 20px; }
+    .photoActions { text-align: center; margin-bottom: 14px; min-height: 36px; }
+
+    /* Pipeline results */
+    .pipeCard { background: var(--soft-2); border: 1.5px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 16px; }
+    .pipeHead { font-weight: 900; font-size: 14px; color: var(--p); display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .pipeHead .ms { font-size: 18px; }
+    .pipeSteps { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .pipeStep { font-size: 11px; font-weight: 800; padding: 4px 9px 4px 6px; border-radius: 99px; background: white; color: var(--p-dark); display: inline-flex; align-items: center; gap: 3px; opacity: 0; transform: translateY(4px); animation: stepIn .3s forwards; }
+    .pipeStep .ms { font-size: 15px; color: var(--green); }
+    @keyframes stepIn { to { opacity: 1; transform: none; } }
+    .pipeStats { display: flex; align-items: center; gap: 8px; }
+    .pipeStats div { flex: 1; min-width: 0; }
+    .pipeStats div:last-child { text-align: right; }
+    .pipeStats small { display: block; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .pipeStats b { display: block; font-size: 20px; font-weight: 900; }
+    .pipeStats span { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .pipeStats .arrow { color: var(--p-light); }
+    .pipeBar { height: 8px; border-radius: 99px; background: #E9E3F7; margin: 12px 0 8px; overflow: hidden; }
+    .pipeBar div { height: 100%; width: 100%; background: var(--grad); border-radius: 99px; transition: width .8s ease; }
+    .pipeNote { font-size: 12px; font-weight: 800; color: var(--green); }
+
+    /* Crop editor */
+    #cropSheet { z-index: 1002; }
+
+    /* Parents of a child + invites */
+    #inviteSheet { z-index: 1002; }
+    .parentsBox { margin: 4px 0 18px; }
+    .parentRow { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: var(--soft-2); margin-bottom: 8px; }
+    .parentRow .avatar { width: 38px; height: 38px; font-size: 15px; }
+    .parentRow .mText { flex: 1; min-width: 0; }
+    .parentRow b { display: block; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .parentRow small { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .parentRow .linkBtn { font-size: 13px; padding: 6px 10px; }
+    .inviteCode { font-size: 34px; font-weight: 900; letter-spacing: .22em; text-align: center; color: var(--p-dark); background: var(--soft); border: 2px dashed var(--p-light); border-radius: 20px; padding: 18px 10px 18px 18px; margin-bottom: 10px; }
+    .inviteNote { text-align: center; color: var(--muted); font-size: 13px; font-weight: 700; margin-bottom: 18px; }
+    .textLink { display: block; width: 100%; text-align: center; color: var(--p); font-weight: 800; font-size: 14px; margin-top: 14px; padding: 6px; }
+    .cropBox { position: relative; width: 280px; height: 280px; margin: 4px auto 16px; border-radius: 24px; overflow: hidden; background: #15121F; touch-action: none; cursor: grab; }
+    .cropBox:active { cursor: grabbing; }
+    #cropCanvas { width: 100%; height: 100%; display: block; }
+    .cropMask { position: absolute; inset: 8px; border-radius: 50%; box-shadow: 0 0 0 300px rgba(21, 18, 31, .6); border: 3px solid white; pointer-events: none; }
+    .zoomRow { display: flex; align-items: center; gap: 12px; margin: 0 8px 18px; color: var(--muted); }
+    .zoomRow input { flex: 1; accent-color: var(--p); }
+    .cropBtns { display: flex; gap: 10px; }
+    .cropBtns .btn { flex: 1; }
+
+    /* ---------- Bell + alerts ---------- */
+    .bellBtn { position: relative; }
+    .badge2 { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: #FFFFFF; color: var(--p); font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+    .alertList { display: flex; flex-direction: column; gap: 10px; }
+    .alertItem { display: flex; gap: 12px; padding: 14px; border-radius: 18px; background: var(--soft-2); border: 1.5px solid transparent; }
+    .alertItem.unread { background: white; border-color: var(--p-light); box-shadow: var(--shadow-sm); }
+    .alertIcon { width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--soft); color: var(--p); }
+    .alertIcon.sos { background: var(--grad); color: white; }
+    .alertIcon.safe { background: var(--green-soft); color: var(--green); }
+    .alertText { flex: 1; min-width: 0; }
+    .alertTop { display: flex; justify-content: space-between; gap: 8px; }
+    .alertTop b { font-weight: 900; font-size: 14px; }
+    .alertTop small { color: var(--muted); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .alertText p { color: var(--muted); font-size: 13px; margin-top: 3px; line-height: 1.4; }
+    .alertText .unreadDot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--p); margin-right: 6px; vertical-align: middle; }
+    .sheetTop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .sheetTop h3 { font-size: 20px; font-weight: 900; }
+    .notifyBox { display: flex; align-items: center; gap: 12px; background: var(--soft); border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; }
+    .notifyBox p { flex: 1; font-size: 13px; color: var(--p-dark); font-weight: 700; line-height: 1.4; }
+    .notifyBox button { background: var(--grad); color: white; font-weight: 800; padding: 8px 12px; border-radius: 12px; font-size: 13px; white-space: nowrap; }
+
+    /* ---------- Phone status ---------- */
+    .phoneRow { display: flex; gap: 10px; margin-bottom: 14px; }
+    .phoneBox { flex: 1; background: var(--soft-2); border-radius: 16px; padding: 12px; display: flex; align-items: center; gap: 10px; }
+    .phoneBox .ms { color: var(--p); font-size: 26px; }
+    .phoneBox small { display: block; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .phoneBox b { font-size: 16px; font-weight: 900; }
+    .batteryBar { height: 6px; border-radius: 99px; background: #E6E0F5; margin-top: 5px; overflow: hidden; width: 70px; }
+    .batteryBar div { height: 100%; border-radius: 99px; background: var(--grad); }
+    .batteryBar div.low { background: linear-gradient(90deg, #C026D3, #9333EA); }
+    .permChips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .permChip { font-size: 12px; font-weight: 800; padding: 5px 10px 5px 7px; border-radius: 99px; display: inline-flex; align-items: center; gap: 4px; background: var(--green-soft); color: var(--green); }
+    .permChip .ms { font-size: 15px; }
+    .permChip.off { background: var(--text); color: white; }
+
+    /* ---------- SOS ---------- */
+    .sosBanner { display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #4C1D95, #7C3AED 60%, #C026D3); color: white; border-radius: 22px; padding: 14px; margin-bottom: 16px; box-shadow: 0 10px 26px rgba(124, 58, 237, .35); }
+    .sosBanner .ms { font-size: 28px; animation: blink 1s infinite; }
+    .sosBanner div { flex: 1; min-width: 0; }
+    .sosBanner b { display: block; font-weight: 900; }
+    .sosBanner small { opacity: .85; font-size: 12px; }
+    .sosBanner button { background: white; color: var(--p); font-weight: 900; padding: 9px 12px; border-radius: 12px; font-size: 13px; }
+    @keyframes blink { 50% { opacity: .35; } }
+
+    .sosOverlay { position: fixed; inset: 0; z-index: 3000; background: linear-gradient(160deg, #2E1065 0%, #5B21B6 45%, #A21CAF 100%); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px 24px; text-align: center; }
+    .sosPulse { position: relative; width: 150px; height: 150px; margin-bottom: 26px; }
+    .sosPulse::before, .sosPulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .6); animation: ring 1.6s ease-out infinite; }
+    .sosPulse::after { animation-delay: .8s; }
+    @keyframes ring { from { transform: scale(1); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+    .sosAv { position: relative; width: 150px; height: 150px; border-radius: 50%; border: 5px solid white; display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 900; box-shadow: 0 16px 40px rgba(0, 0, 0, .3); }
+    .sosLabel { font-weight: 900; letter-spacing: .25em; font-size: 13px; background: rgba(255, 255, 255, .18); padding: 6px 14px; border-radius: 99px; margin-bottom: 14px; }
+    .sosOverlay h1 { font-size: 30px; font-weight: 900; margin-bottom: 8px; }
+    .sosOverlay p.sosTime { opacity: .85; margin-bottom: 30px; }
+    .sosBtns { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; }
+    .btn.white { background: white; color: var(--p-dark); box-shadow: 0 10px 24px rgba(0, 0, 0, .2); }
+    .btn.ghost { background: rgba(255, 255, 255, .16); border: 2px solid rgba(255, 255, 255, .5); box-shadow: none; }
+    .sosOverlay .linkBtn { color: white; opacity: .85; }
+
     /* ---------- Toast ---------- */
     .toast { position: fixed; left: 50%; top: 18px; transform: translate(-50%, -120px); background: var(--text); color: white; padding: 12px 18px; border-radius: 16px; font-weight: 800; font-size: 14px; z-index: 2000; display: flex; align-items: center; gap: 8px; transition: transform .3s; box-shadow: var(--shadow); }
     .toast.show { transform: translate(-50%, 0); }
@@ -322,9 +502,9 @@
         <div class="heroTop">
           <div class="who">
             <div class="avatar parent" id="parentAvatar">?</div>
-            <div><small id="greeting">Hello 👋</small><b id="parentName">Parent</b></div>
+            <div><b id="parentName">Parent</b></div>
           </div>
-          <button class="roundBtn" id="homeAddBtn" title="Add child"><span class="ms">person_add</span></button>
+          <button class="roundBtn bellBtn" id="bellBtn" title="Alerts"><span class="ms">notifications</span><span class="badge2 hidden" id="bellBadge">0</span></button>
         </div>
         <div class="glass">
           <p class="glassTitle">My children</p>
@@ -340,6 +520,13 @@
           <h3>No phone linked yet</h3>
           <p>Install the KidSafe app on your child's phone, then link it with the code shown in the app.</p>
           <button class="btn" id="emptyAddBtn"><span class="ms">add</span> Add child's phone</button>
+          <button class="textLink" id="emptyJoinBtn">I have an invite code from the other parent</button>
+        </div>
+
+        <div id="sosBanner" class="sosBanner hidden">
+          <span class="ms">sos</span>
+          <div><b id="sosBannerTitle">SOS</b><small id="sosBannerTime">-</small></div>
+          <button id="sosBannerBtn">Open</button>
         </div>
 
         <div id="homeContent" class="hidden">
@@ -356,6 +543,35 @@
               <div class="qIcon"><span class="ms">verified_user</span></div>
               <small>Safe web</small><b id="qWeb">-</b>
             </button>
+          </div>
+
+          <div class="card hidden" id="reqCard">
+            <div class="cardHead">
+              <h3>Time requests</h3>
+              <span class="chip" id="reqCount">0</span>
+            </div>
+            <div id="reqList"></div>
+          </div>
+
+          <div class="card" id="phoneCard">
+            <div class="cardHead">
+              <h3>Phone status</h3>
+              <span class="chip grey" id="phoneUpdated">-</span>
+            </div>
+            <p class="muted hidden" id="phoneWaiting" style="font-size:14px">Waiting for the child's phone to send its status...</p>
+            <div id="phoneInfo">
+              <div class="phoneRow">
+                <div class="phoneBox">
+                  <span class="ms" id="batteryIcon">battery_full</span>
+                  <div><small>Battery</small><b id="batteryText">-</b><div class="batteryBar"><div id="batteryFill" style="width:0%"></div></div></div>
+                </div>
+                <div class="phoneBox">
+                  <span class="ms" id="networkIcon">wifi</span>
+                  <div><small>Internet</small><b id="networkText">-</b></div>
+                </div>
+              </div>
+              <div class="permChips" id="permChips"></div>
+            </div>
           </div>
 
           <div class="card">
@@ -397,9 +613,39 @@
           <div><small>Last updated</small><b id="locTime">-</b></div>
           <div><small>Accuracy</small><b id="locAcc">-</b></div>
         </div>
+        <div class="pathRow" id="pathRow">
+          <button data-day="-1" class="active"><span class="ms">my_location</span>Live</button>
+          <button data-day="0"><span class="ms">route</span>Today</button>
+          <button data-day="1"><span class="ms">history</span>Yesterday</button>
+        </div>
+        <p class="pathInfo hidden" id="pathInfo"><span class="ms">route</span><span id="pathText">-</span></p>
         <div class="locBtns">
           <a class="btn" id="directionsBtn" target="_blank" rel="noopener" style="text-decoration:none"><span class="ms">directions</span> Directions</a>
+          <button class="roundBtn white" id="zonesBtn" title="Safe zones"><span class="ms">home_pin</span></button>
           <button class="roundBtn white" id="centerBtn" title="Center map"><span class="ms">my_location</span></button>
+        </div>
+      </div>
+
+      <!-- Placing a new safe zone -->
+      <div class="placePin hidden" id="placePin"><span class="ms">location_on</span></div>
+      <div class="placeCard hidden" id="placeCard">
+        <h3>New safe zone</h3>
+        <p>Move the map so the pin is on the place.</p>
+        <div class="presets" id="presets">
+          <button data-name="Home"><span class="ms">home</span>Home</button>
+          <button data-name="School"><span class="ms">school</span>School</button>
+          <button data-name="Tuition"><span class="ms">menu_book</span>Tuition</button>
+          <button data-name="Grandma's"><span class="ms">elderly_woman</span>Grandma's</button>
+        </div>
+        <div class="field"><span class="ms">label</span><input id="zoneName" placeholder="Place name" maxlength="24"></div>
+        <div class="radiusRow">
+          <span>Size</span>
+          <input type="range" id="zoneRadius" min="100" max="1000" step="50" value="200">
+          <b id="zoneRadiusText">200 m</b>
+        </div>
+        <div class="cropBtns">
+          <button class="btn light" id="zoneCancel">Cancel</button>
+          <button class="btn" id="zoneSave"><span class="ms">check</span> Save</button>
         </div>
       </div>
       <div class="noDevice hidden" id="locEmpty">
@@ -420,6 +666,7 @@
       <div class="seg">
         <button data-seg="apps" class="active"><span class="ms">apps</span> Apps</button>
         <button data-seg="web"><span class="ms">language</span> Websites</button>
+        <button data-seg="schedule"><span class="ms">bedtime</span> Schedule</button>
       </div>
 
       <div class="pad" id="seg-apps">
@@ -457,14 +704,59 @@
           <p class="muted" id="noSites" style="margin-top:12px;font-size:14px">No websites blocked yet.</p>
         </div>
       </div>
+
+      <div class="pad hidden" id="seg-schedule">
+        <div class="card schedCard" id="sched-bedtime">
+          <div class="toggleRow">
+            <div class="schedHead">
+              <span class="schedIcon"><span class="ms">bedtime</span></span>
+              <div><b>Bedtime</b><small>Apps are locked while your child sleeps.</small><span class="chip green nowChip hidden" data-now>● Active now</span></div>
+            </div>
+            <label class="switch"><input type="checkbox" data-on><span></span></label>
+          </div>
+          <div class="timeRow">
+            <label class="timeBox"><small>From</small><input type="time" data-start></label>
+            <label class="timeBox"><small>Until</small><input type="time" data-end></label>
+          </div>
+          <div class="days" data-days></div>
+        </div>
+
+        <div class="card schedCard" id="sched-study">
+          <div class="toggleRow">
+            <div class="schedHead">
+              <span class="schedIcon"><span class="ms">menu_book</span></span>
+              <div><b>Study time</b><small>Only allowed apps work during homework time.</small><span class="chip green nowChip hidden" data-now>● Active now</span></div>
+            </div>
+            <label class="switch"><input type="checkbox" data-on><span></span></label>
+          </div>
+          <div class="timeRow">
+            <label class="timeBox"><small>From</small><input type="time" data-start></label>
+            <label class="timeBox"><small>Until</small><input type="time" data-end></label>
+          </div>
+          <div class="days" data-days></div>
+        </div>
+
+        <div class="card">
+          <div class="cardHead">
+            <h3>Always allowed</h3>
+            <button class="chip" id="allowBtn"><span class="ms" style="font-size:16px">edit</span> Choose</button>
+          </div>
+          <p class="smallNote">These apps still work during bedtime and study time. Phone calls and messages always work.</p>
+          <div class="siteChips" id="allowList"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ---------- PROFILE ---------- -->
     <section class="screen hidden" id="tab-profile">
       <header class="hero profileHero">
-        <div class="bigAvatar" id="profileAvatar">?</div>
+        <button class="bigAvatarWrap" id="editParentBtn" title="Change photo">
+          <div class="bigAvatar" id="profileAvatar">?</div>
+          <span class="editBadge"><span class="ms">photo_camera</span></span>
+        </button>
         <h2 id="profileName">Parent</h2>
         <p id="profileEmail">-</p>
+        <button class="chip editChip" id="editParentBtn2"><span class="ms" style="font-size:16px">edit</span> Edit profile</button>
       </header>
       <div class="body">
         <div class="handle"></div>
@@ -476,6 +768,11 @@
           <button class="menuItem" id="profileAddBtn">
             <span class="mIcon"><span class="ms">person_add</span></span>
             <span class="mText"><b>Add a child's phone</b><small>Link with the code from the KidSafe app</small></span>
+            <span class="ms chev">chevron_right</span>
+          </button>
+          <button class="menuItem" id="profileJoinBtn">
+            <span class="mIcon"><span class="ms">group_add</span></span>
+            <span class="mText"><b>Join with an invite code</b><small>See a child the other parent already added</small></span>
             <span class="ms chev">chevron_right</span>
           </button>
           <button class="menuItem" id="installBtn">
@@ -555,6 +852,141 @@
     <div class="field"><span class="ms">face</span><input id="linkName" placeholder="e.g. Nimal"></div>
     <button class="btn" id="linkBtn"><span class="ms">link</span> Link phone</button>
     <p class="sheetMsg" id="linkStatus"></p>
+    <button class="textLink" id="addJoinBtn">Got an invite code from the other parent? Join here</button>
+  </div>
+
+  <!-- Edit profile sheet (parent or child) -->
+  <div class="sheet" id="profileSheet">
+    <div class="grab"></div>
+    <h3 class="title" id="psTitle">Edit profile</h3>
+    <div class="photoPick">
+      <div class="photoBig" id="psPhoto">?</div>
+      <label class="photoBtn" title="Choose a photo">
+        <span class="ms">photo_camera</span>
+        <input type="file" accept="image/*" id="psFile" hidden>
+      </label>
+    </div>
+    <div class="photoActions">
+      <button class="linkBtn" id="psRemove">Remove photo</button>
+    </div>
+
+    <!-- Results of the image processing pipeline -->
+    <div class="pipeCard hidden" id="pipeCard">
+      <div class="pipeHead"><span class="ms">auto_awesome</span> Image processing</div>
+      <div class="pipeSteps" id="pipeSteps"></div>
+      <div class="pipeStats">
+        <div><small>Original</small><b id="pipeOrig">-</b><span id="pipeOrigInfo">-</span></div>
+        <span class="ms arrow">arrow_forward</span>
+        <div><small>Saved</small><b id="pipeNew">-</b><span id="pipeNewInfo">-</span></div>
+      </div>
+      <div class="pipeBar"><div id="pipeBarFill"></div></div>
+      <p class="pipeNote" id="pipeNote">-</p>
+    </div>
+
+    <span class="label">Name</span>
+    <div class="field"><span class="ms">badge</span><input id="psName" placeholder="Name" maxlength="30"></div>
+
+    <!-- Only for a child: who can see this child -->
+    <div class="parentsBox hidden" id="parentsBox">
+      <span class="label">Parents</span>
+      <div id="parentList"></div>
+      <button class="btn light" id="inviteBtn"><span class="ms">person_add</span> Invite another parent</button>
+    </div>
+    <button class="btn" id="psSave">Save</button>
+  </div>
+
+  <!-- Crop editor -->
+  <div class="sheet" id="cropSheet">
+    <div class="grab"></div>
+    <h3 class="title">Move and zoom</h3>
+    <p class="subtitle">Drag the photo so the face is inside the circle.</p>
+    <div class="cropBox" id="cropBox">
+      <canvas id="cropCanvas"></canvas>
+      <div class="cropMask"></div>
+    </div>
+    <div class="zoomRow">
+      <span class="ms">zoom_out</span>
+      <input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1">
+      <span class="ms">zoom_in</span>
+    </div>
+    <div class="cropBtns">
+      <button class="btn light" id="cropCancel">Cancel</button>
+      <button class="btn" id="cropDone"><span class="ms">check</span> Use photo</button>
+    </div>
+  </div>
+
+  <!-- Invite another parent -->
+  <div class="sheet" id="inviteSheet">
+    <div class="grab"></div>
+    <div class="emptyIcon" style="width:72px;height:72px"><span class="ms" style="font-size:36px">family_restroom</span></div>
+    <h3 class="title" id="inviteTitle">Invite another parent</h3>
+    <p class="subtitle">Ask the other parent to open KidSafe Parent, tap <b>Join with an invite code</b> in Profile and type this code.</p>
+    <div class="inviteCode" id="inviteCode">--------</div>
+    <p class="inviteNote" id="inviteNote">Valid for 24 hours · can be used once</p>
+    <div class="cropBtns">
+      <button class="btn light" id="inviteDone">Done</button>
+      <button class="btn" id="inviteShare"><span class="ms">share</span> Share</button>
+    </div>
+  </div>
+
+  <!-- Join as a second parent -->
+  <div class="sheet" id="joinSheet">
+    <div class="grab"></div>
+    <div class="emptyIcon" style="width:72px;height:72px"><span class="ms" style="font-size:36px">group_add</span></div>
+    <h3 class="title">Join as a parent</h3>
+    <p class="subtitle">Type the 8-letter invite code the other parent gave you. You will both see the same child.</p>
+    <span class="label">Invite code</span>
+    <div class="field codeInput"><input id="joinCode" placeholder="ABCD2345" maxlength="8" autocomplete="off"></div>
+    <button class="btn" id="joinBtn"><span class="ms">group_add</span> Join</button>
+    <p class="sheetMsg" id="joinStatus"></p>
+  </div>
+
+  <!-- Alerts sheet -->
+  <div class="sheet" id="alertsSheet">
+    <div class="grab"></div>
+    <div class="sheetTop">
+      <h3 id="alertsTitle">Alerts</h3>
+      <span class="chip" id="alertsCount">0 new</span>
+    </div>
+    <div class="notifyBox hidden" id="notifyBox">
+      <span class="ms" style="color:var(--p)">notifications_active</span>
+      <p>Get a phone notification when there is a new alert.</p>
+      <button id="notifyBtn">Turn on</button>
+    </div>
+    <div class="alertList" id="alertList"></div>
+  </div>
+
+  <!-- Choose always-allowed apps -->
+  <div class="sheet" id="allowSheet">
+    <div class="grab"></div>
+    <h3 class="title">Always allowed apps</h3>
+    <p class="subtitle">Choose apps your child can use during bedtime and study time.</p>
+    <div class="field"><span class="ms">search</span><input id="pickSearch" placeholder="Search apps"></div>
+    <div id="pickList"></div>
+    <button class="btn" id="pickSave">Save</button>
+  </div>
+
+  <!-- Safe zones sheet -->
+  <div class="sheet" id="zonesSheet">
+    <div class="grab"></div>
+    <div class="emptyIcon" style="width:72px;height:72px"><span class="ms" style="font-size:36px">home_pin</span></div>
+    <h3 class="title">Safe zones</h3>
+    <p class="subtitle" id="zonesSub">Get an alert when your child arrives at or leaves these places.</p>
+    <div id="zoneList"></div>
+    <button class="btn" id="addZoneBtn"><span class="ms">add_location_alt</span> Add a safe zone</button>
+  </div>
+
+  <!-- SOS alarm (full screen) -->
+  <div class="sosOverlay hidden" id="sosOverlay">
+    <div class="sosPulse"><div class="sosAv" id="sosAv">?</div></div>
+    <p class="sosLabel">EMERGENCY</p>
+    <h1 id="sosTitle">Your child needs help!</h1>
+    <p class="sosTime" id="sosTime">-</p>
+    <div class="sosBtns">
+      <button class="btn white" id="sosMapBtn"><span class="ms">location_on</span> See location</button>
+      <button class="btn ghost" id="sosSafeBtn"><span class="ms">verified_user</span> Mark as safe</button>
+      <button class="linkBtn" id="sosSilenceBtn">Silence alarm</button>
+    </div>
   </div>
 
   <div class="toast" id="toast"><span class="ms">check_circle</span><span id="toastText">Saved</span></div>
@@ -568,7 +1000,8 @@
     createUserWithEmailAndPassword, signOut
   } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
   import {
-    getFirestore, doc, onSnapshot, setDoc, updateDoc, getDoc, collection, query, where
+    getFirestore, doc, onSnapshot, setDoc, updateDoc, getDoc, getDocs, collection, query, where, orderBy, limit,
+    arrayUnion, arrayRemove, deleteField
   } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
   import { firebaseConfig } from "./firebase-config.js";
 
@@ -579,7 +1012,7 @@
 
   // ===================== STATE =====================
   let currentUser = null;
-  let children = [];          // [{ code, name, lastSeen }]
+  let children = [];          // [{ code, name, lastSeen, sos, parentUid, parentUids, parentNames, invite }]
   let currentCode = null;
   let kidTotals = {};         // { code: minutes today }
 
@@ -592,8 +1025,24 @@
   let lastLocation = null;
   let webActive = false;
 
+  let parentProfile = { name: null, photo: null };
+  let defaultParentName = "Parent";
+  let childPhotos = {};       // { code: { photo, thumb } or null }
+
   let map = null, marker = null, accCircle = null, firstFix = true;
-  let stopChildren = null, stopDevice = null, stopUsage = null;
+  let stopChildren = null, stopDevice = null, stopUsage = null, stopAlerts = null;
+  let phoneStatus = null;
+  let alerts = [];
+  let zones = [];             // [{ id, name, lat, lng, radius }]
+  let zonesLayer = null, pathLayer = null, pathLine = null;
+  let pathDay = -1;           // -1 = live, 0 = today, 1 = yesterday
+  let pathPoints = [];
+  let schedules = {};         // { bedtime: {...}, study: {...} }
+  let allowedApps = [];       // packages that work during schedules
+  let extraTime = {};         // { package: { date, minutes } } extra time given today
+  let answers = {};           // { requestId: { status, time } }
+  let requests = [];          // "ask for more time" requests from the child
+  let stopRequests = null;
 
   // ===================== HELPERS =====================
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -636,6 +1085,113 @@
     return palette[sum % palette.length];
   }
   const initial = (s) => (String(s || "?").trim()[0] || "?").toUpperCase();
+
+  // Only accept real image data (keeps the page safe)
+  function safePhoto(p) {
+    return typeof p === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p) ? p : null;
+  }
+
+  // Style for a child's avatar: photo if there is one, otherwise a colour
+  function avatarStyle(code, small) {
+    const p = childPhotos[code];
+    const photo = p ? (small ? p.thumb || p.photo : p.photo) : null;
+    return photo ? `background:center/cover no-repeat url(${photo})` : `background:${colorFor(code)}`;
+  }
+  const childPhoto = (code) => (childPhotos[code] ? childPhotos[code].photo : null);
+
+  // Put a photo (or a letter) into an avatar element
+  function setAvatar(el, photo, text, colorKey) {
+    if (photo) {
+      el.style.background = `center/cover no-repeat url(${photo})`;
+      el.textContent = "";
+    } else {
+      el.style.background = colorKey ? colorFor(colorKey) : "";
+      el.textContent = text;
+    }
+  }
+
+  // ===================== IMAGE PROCESSING PIPELINE =====================
+  // 1. Validate  2. Decode + auto-rotate  3. Crop (user)  4. Resize  5. Compress
+
+  const MAX_FILE_BYTES = 10 * 1024 * 1024;     // 10 MB
+  const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+  const PHOTO_SIZE = 256;                       // profile photo
+  const THUMB_SIZE = 64;                        // map pin thumbnail
+  const PHOTO_MAX_BYTES = 30 * 1024;            // target size after compression
+  const THUMB_MAX_BYTES = 6 * 1024;
+
+  function formatBytes(b) {
+    if (b >= 1024 * 1024) return (b / 1024 / 1024).toFixed(1) + " MB";
+    if (b >= 1024) return Math.round(b / 1024) + " KB";
+    return b + " B";
+  }
+  const dataUrlBytes = (url) => Math.round((url.length - url.indexOf(",") - 1) * 3 / 4);
+
+  // Step 1: check the file before doing any work
+  function validateImage(file) {
+    if (!file) return "No file selected.";
+    if (!ALLOWED_TYPES.includes(file.type)) return "Please choose a JPG, PNG or WebP picture.";
+    if (file.size > MAX_FILE_BYTES) return "This picture is too big (max 10 MB).";
+    return null;
+  }
+
+  // Step 2: decode the file. imageOrientation reads the EXIF data and rotates phone photos the right way up.
+  async function decodeImage(file) {
+    try {
+      return await createImageBitmap(file, { imageOrientation: "from-image" });
+    } catch (e) {
+      // Older browsers: fall back to an <img> element
+      return await new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("decode failed")); };
+        img.src = url;
+      });
+    }
+  }
+
+  // Step 4: resize the cropped square in halves for a sharp, smooth result
+  function resizeSquare(source, sx, sy, sSize, outSize) {
+    let canvas = document.createElement("canvas");
+    let size = Math.max(outSize, Math.round(sSize));
+    canvas.width = canvas.height = size;
+    let ctx = canvas.getContext("2d");
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(source, sx, sy, sSize, sSize, 0, 0, size, size);
+
+    while (size / 2 >= outSize) {
+      const half = document.createElement("canvas");
+      half.width = half.height = Math.round(size / 2);
+      const hctx = half.getContext("2d");
+      hctx.imageSmoothingQuality = "high";
+      hctx.drawImage(canvas, 0, 0, half.width, half.height);
+      canvas = half;
+      size = half.width;
+    }
+
+    const out = document.createElement("canvas");
+    out.width = out.height = outSize;
+    const octx = out.getContext("2d");
+    octx.fillStyle = "#FFFFFF";                    // PNGs with transparency get a white background
+    octx.fillRect(0, 0, outSize, outSize);
+    octx.imageSmoothingQuality = "high";
+    octx.drawImage(canvas, 0, 0, outSize, outSize);
+    return out;
+  }
+
+  // Step 5: compress. Uses WebP when the browser supports it, and lowers quality until it is small enough.
+  function compress(canvas, maxBytes) {
+    const webp = canvas.toDataURL("image/webp", 0.8).startsWith("data:image/webp");
+    const type = webp ? "image/webp" : "image/jpeg";
+    let quality = 0.9;
+    let url = canvas.toDataURL(type, quality);
+    while (dataUrlBytes(url) > maxBytes && quality > 0.45) {
+      quality -= 0.1;
+      url = canvas.toDataURL(type, quality);
+    }
+    return { url, type, quality: Math.round(quality * 100), bytes: dataUrlBytes(url) };
+  }
 
   function toast(text) {
     $("toastText").textContent = text;
@@ -694,13 +1250,10 @@
       $("mainView").classList.remove("hidden");
 
       const name = (user.email || "Parent").split("@")[0];
-      const nice = name.charAt(0).toUpperCase() + name.slice(1);
-      $("parentName").textContent = nice;
-      $("profileName").textContent = nice;
+      defaultParentName = name.charAt(0).toUpperCase() + name.slice(1);
       $("profileEmail").textContent = user.email;
-      $("parentAvatar").textContent = initial(nice);
-      $("profileAvatar").textContent = initial(nice);
-      updateGreeting();
+      renderParent();
+      loadParentProfile(user.uid);
       listenChildren(user.uid);
     } else {
       if (currentUser) { location.reload(); return; }
@@ -709,11 +1262,6 @@
     }
   });
 
-  function updateGreeting() {
-    const h = new Date().getHours();
-    $("greeting").textContent = (h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening") + " 👋";
-  }
-
   // ===================== TABS =====================
   function showTab(name) {
     ["home", "location", "controls", "profile"].forEach(t => {
@@ -721,9 +1269,10 @@
     });
     document.querySelectorAll("#tabbar button").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
     window.scrollTo(0, 0);
+    if (name !== "location") exitPlaceMode();
     if (name === "location") {
       initMap();
-      setTimeout(() => { map.invalidateSize(); if (lastLocation) centerMap(); }, 50);
+      setTimeout(() => { map.invalidateSize(); if (lastLocation && pathDay < 0) centerMap(); }, 50);
     }
   }
 
@@ -740,6 +1289,7 @@
     document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("active", b.dataset.seg === name));
     $("seg-apps").classList.toggle("hidden", name !== "apps");
     $("seg-web").classList.toggle("hidden", name !== "web");
+    $("seg-schedule").classList.toggle("hidden", name !== "schedule");
   }
   document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => showSeg(b.dataset.seg)));
 
@@ -758,52 +1308,101 @@
     $("linkStatus").textContent = "";
     openSheet("addSheet");
   }
-  ["homeAddBtn", "emptyAddBtn", "profileAddBtn"].forEach(id => $(id).addEventListener("click", openAddSheet));
+  ["emptyAddBtn", "profileAddBtn"].forEach(id => $(id).addEventListener("click", openAddSheet));
 
   // ===================== CHILDREN =====================
   function listenChildren(uid) {
     if (stopChildren) stopChildren();
-    const q = query(collection(db, "devices"), where("parentUid", "==", uid));
+    // 1. Children this parent added  2. Children another parent shared with this parent
+    const mine = query(collection(db, "devices"), where("parentUid", "==", uid));
+    const shared = query(collection(db, "devices"), where("parentUids", "array-contains", uid));
+    let mineDocs = null, sharedDocs = null;
 
-    stopChildren = onSnapshot(q, (snap) => {
-      children = snap.docs.map(d => ({
-        code: d.id,
-        name: d.data().childName || d.id,
-        lastSeen: d.data().lastLocation ? d.data().lastLocation.time : null
-      }));
+    const both = () => {
+      if (mineDocs === null || sharedDocs === null) return;   // wait for both lists
+      const seen = new Map();
+      [...mineDocs, ...sharedDocs].forEach(d => seen.set(d.id, d));
+      gotChildren([...seen.values()], uid);
+    };
+    const stopMine = onSnapshot(mine, (snap) => { mineDocs = snap.docs; both(); });
+    const stopShared = onSnapshot(shared, (snap) => { sharedDocs = snap.docs; both(); }, () => { sharedDocs = []; both(); });
+    stopChildren = () => { stopMine(); stopShared(); };
+  }
 
-      // Today's screen time for every child (for the avatars row)
-      children.forEach(c => {
-        if (c.code === currentCode) return;
-        getDoc(doc(db, "devices", c.code, "usage", dateKey(new Date()))).then(s => {
-          kidTotals[c.code] = s.exists() ? (s.data().totalMinutes || 0) : 0;
-          renderKids();
-        }).catch(() => {});
-      });
+  function gotChildren(docs, uid) {
+    children = docs.map(d => ({
+      code: d.id,
+      name: d.data().childName || d.id,
+      lastSeen: d.data().lastLocation ? d.data().lastLocation.time : null,
+      sos: d.data().sos || null,
+      parentUid: d.data().parentUid || null,
+      parentUids: Array.isArray(d.data().parentUids) ? d.data().parentUids : [],
+      parentNames: d.data().parentNames || {},
+      invite: d.data().invite || null
+    }));
 
-      if (children.length === 0) {
-        currentCode = null;
-        $("homeEmpty").classList.remove("hidden");
-        $("homeContent").classList.add("hidden");
+    // Older children have no parentUids list yet: add it once
+    children.forEach(c => {
+      if (c.parentUid === uid && !c.parentUids.includes(uid)) {
+        setDoc(doc(db, "devices", c.code), {
+          parentUids: arrayUnion(uid),
+          parentNames: { [uid]: myName() }
+        }, { merge: true }).catch(() => {});
+      }
+    });
+    if (editTarget && editTarget.type === "child" && $("profileSheet").classList.contains("show")) renderParentList();
+
+    if (currentCode) $("controlsChild").textContent = childName(currentCode);
+    checkSos();
+
+    // Profile photo of every child
+    children.forEach(c => {
+      if (c.code in childPhotos) return;
+      childPhotos[c.code] = null;
+      getDoc(doc(db, "childPhotos", c.code)).then(s => {
+        if (!s.exists()) return;
+        const photo = safePhoto(s.data().photo);
+        childPhotos[c.code] = photo ? { photo, thumb: safePhoto(s.data().thumb) } : null;
         renderKids();
         renderChildMenu();
         updateLocationUI();
-        renderAppList();
-        return;
-      }
+        if (sosActive && sosActive.code === c.code) {
+          setAvatar($("sosAv"), childPhoto(c.code), initial(c.name), c.code);
+        }
+      }).catch(() => {});
+    });
 
-      $("homeEmpty").classList.add("hidden");
-      $("homeContent").classList.remove("hidden");
+    // Today's screen time for every child (for the avatars row)
+    children.forEach(c => {
+      if (c.code === currentCode) return;
+      getDoc(doc(db, "devices", c.code, "usage", dateKey(new Date()))).then(s => {
+        kidTotals[c.code] = s.exists() ? (s.data().totalMinutes || 0) : 0;
+        renderKids();
+      }).catch(() => {});
+    });
 
-      const saved = localStorage.getItem("kidsafe_code");
-      let pick = children[0].code;
-      if (currentCode && children.some(c => c.code === currentCode)) pick = currentCode;
-      else if (saved && children.some(c => c.code === saved)) pick = saved;
-
-      if (pick !== currentCode) openDevice(pick);
+    if (children.length === 0) {
+      currentCode = null;
+      $("homeEmpty").classList.remove("hidden");
+      $("homeContent").classList.add("hidden");
       renderKids();
       renderChildMenu();
-    });
+      updateLocationUI();
+      renderAppList();
+      return;
+    }
+
+    $("homeEmpty").classList.add("hidden");
+    $("homeContent").classList.remove("hidden");
+
+    const saved = localStorage.getItem("kidsafe_code");
+    let pick = children[0].code;
+    if (currentCode && children.some(c => c.code === currentCode)) pick = currentCode;
+    else if (saved && children.some(c => c.code === saved)) pick = saved;
+
+    if (pick !== currentCode) openDevice(pick);
+    renderKids();
+    renderChildMenu();
   }
 
   function childName(code) {
@@ -818,7 +1417,7 @@
       const online = isOnline(c.lastSeen) ? '<span class="onlineDot"></span>' : "";
       const total = kidTotals[c.code] !== undefined ? fmt(kidTotals[c.code]) : "-";
       return `<button class="kid ${active}" data-code="${esc(c.code)}">
-        <div class="kidAv" style="background:${colorFor(c.code)}">${esc(initial(c.name))}${online}</div>
+        <div class="kidAv" style="${avatarStyle(c.code)}">${childPhoto(c.code) ? "" : esc(initial(c.name))}${online}</div>
         <span class="kidName">${esc(c.name)}</span>
         <small>${total}</small>
       </button>`;
@@ -838,11 +1437,12 @@
     }
     menu.innerHTML = children.map(c => `
       <button class="menuItem" data-code="${esc(c.code)}">
-        <span class="avatar" style="background:${colorFor(c.code)};width:40px;height:40px;font-size:16px">${esc(initial(c.name))}</span>
-        <span class="mText"><b>${esc(c.name)}</b><small>${c.lastSeen ? "Last seen " + timeAgo(c.lastSeen) : "No location yet"}</small></span>
+        <span class="avatar" style="${avatarStyle(c.code)};width:44px;height:44px;font-size:16px">${childPhoto(c.code) ? "" : esc(initial(c.name))}</span>
+        <span class="mText"><b>${esc(c.name)}</b><small>${c.lastSeen ? "Last seen " + timeAgo(c.lastSeen) : "No location yet"}${allParents(c).length > 1 ? " · " + allParents(c).length + " parents" : ""}</small></span>
         <span class="codeTag">${esc(c.code)}</span>
+        <span class="ms chev">edit</span>
       </button>`).join("");
-    menu.querySelectorAll("[data-code]").forEach(b => b.addEventListener("click", () => { openDevice(b.dataset.code); showTab("home"); }));
+    menu.querySelectorAll("[data-code]").forEach(b => b.addEventListener("click", () => openEditSheet({ type: "child", code: b.dataset.code })));
   }
 
   // Link a new phone
@@ -857,7 +1457,12 @@
     msg.style.color = "var(--muted)";
     msg.textContent = "Linking...";
     try {
-      await updateDoc(doc(db, "devices", code), { parentUid: currentUser.uid, childName: name });
+      await updateDoc(doc(db, "devices", code), {
+        parentUid: currentUser.uid,
+        parentUids: [currentUser.uid],
+        parentNames: { [currentUser.uid]: myName() },
+        childName: name
+      });
       $("linkCode").value = "";
       $("linkName").value = "";
       closeSheets();
@@ -875,11 +1480,20 @@
   function openDevice(code) {
     if (stopDevice) stopDevice();
     if (stopUsage) stopUsage();
+    if (stopAlerts) stopAlerts();
+    if (stopRequests) stopRequests();
+    schedules = {}; allowedApps = []; extraTime = {}; answers = {}; requests = [];
+    renderRequests();
+    phoneStatus = null;
+    alerts = [];
+    renderStatus();
+    renderAlerts();
 
     currentCode = code;
     localStorage.setItem("kidsafe_code", code);
     installedApps = []; rules = {}; usageToday = {}; todayMinutes = 0;
     lastLocation = null; firstFix = true;
+    zones = []; clearPath(); pathDay = -1; markPathButtons(); exitPlaceMode();
     renderKids();
     $("controlsChild").textContent = childName(code);
 
@@ -892,12 +1506,36 @@
       if (!webRules.blockedSites) webRules.blockedSites = [];
       webActive = !!d.webFilterActive;
       lastLocation = d.lastLocation || null;
+      phoneStatus = d.status || null;
+      zones = Array.isArray(d.zones) ? d.zones : [];
+      drawZones();
+      renderZoneList();
+      schedules = d.schedules || {};
+      allowedApps = Array.isArray(d.allowedApps) ? d.allowedApps : [];
+      extraTime = d.extraTime || {};
+      answers = d.answers || {};
+      renderSchedule();
+      renderRequests();
 
       updateLocationUI();
       updateQuick();
       renderAppList();
       renderWeb();
+      renderStatus();
     });
+
+    // Latest 50 alerts from the child's phone
+    const alertsQuery = query(collection(db, "devices", code, "alerts"), orderBy("time", "desc"), limit(50));
+    let alertsLoaded = false;
+    stopAlerts = onSnapshot(alertsQuery, (snap) => {
+      const before = new Set(alerts.map(a => a.id));
+      alerts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderAlerts();
+      if (alertsLoaded) {
+        alerts.filter(a => !before.has(a.id)).forEach(a => notifyNewAlert(code, a));
+      }
+      alertsLoaded = true;
+    }, () => {});
 
     stopUsage = onSnapshot(doc(db, "devices", code, "usage", dateKey(new Date())), (snap) => {
       const d = snap.exists() ? snap.data() : null;
@@ -911,6 +1549,13 @@
       renderWeek();
       renderAppList();
     });
+
+    // "Ask for more time" requests from the child's phone
+    const reqQuery = query(collection(db, "devices", code, "requests"), orderBy("time", "desc"), limit(20));
+    stopRequests = onSnapshot(reqQuery, (snap) => {
+      requests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderRequests();
+    }, () => {});
 
     loadWeek(code);
   }
@@ -937,7 +1582,8 @@
   function updateQuick() {
     if (lastLocation) {
       const on = isOnline(lastLocation.time);
-      $("qLocation").textContent = on ? "Online" : timeAgo(lastLocation.time);
+      const zone = on ? zoneAt(lastLocation) : null;
+      $("qLocation").textContent = zone ? "At " + zone.name : on ? "Online" : timeAgo(lastLocation.time);
       $("qLocation").className = on ? "on" : "";
     } else {
       $("qLocation").textContent = "No data";
@@ -1003,6 +1649,7 @@
       maxZoom: 19,
       className: "greyTiles"
     }).addTo(map);
+    drawZones();
     updateLocationUI();
   }
 
@@ -1015,15 +1662,16 @@
   function updateLocationUI() {
     const has = !!(currentCode && lastLocation);
     $("locEmpty").classList.toggle("hidden", has);
-    $("locCard").classList.toggle("hidden", !has);
+    $("locCard").classList.toggle("hidden", !has || placeMode);
     if (!has) { $("locPill").textContent = "-"; return; }
 
     const name = childName(currentCode);
     const on = isOnline(lastLocation.time);
-    $("locAvatar").textContent = initial(name);
-    $("locAvatar").style.background = colorFor(currentCode);
+    setAvatar($("locAvatar"), childPhoto(currentCode), initial(name), currentCode);
     $("locName").textContent = name;
-    $("locSeen").textContent = on ? "Online now" : "Last seen " + timeAgo(lastLocation.time);
+    const zone = zoneAt(lastLocation);
+    $("locSeen").innerHTML = esc(on ? "Online now" : "Last seen " + timeAgo(lastLocation.time))
+      + (zone ? ` <span class="zoneTag"><span class="ms">home_pin</span>At ${esc(zone.name)}</span>` : "");
     $("locTime").textContent = new Date(lastLocation.time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     $("locAcc").textContent = Math.round(lastLocation.accuracy) + " m";
     $("locPill").textContent = on ? "● Online" : "Offline";
@@ -1034,7 +1682,7 @@
     const pos = [lastLocation.lat, lastLocation.lng];
     const icon = L.divIcon({
       className: "",
-      html: `<div class="pin"><div class="pinBody"><div class="pinAv" style="background:${colorFor(currentCode)}">${esc(initial(name))}</div></div></div>`,
+      html: `<div class="pin"><div class="pinBody"><div class="pinAv" style="${avatarStyle(currentCode, true)}">${childPhoto(currentCode) ? "" : esc(initial(name))}</div></div></div>`,
       iconSize: [54, 64],
       iconAnchor: [27, 58]
     });
@@ -1045,8 +1693,248 @@
       marker.setLatLng(pos).setIcon(icon);
       accCircle.setLatLng(pos).setRadius(lastLocation.accuracy);
     }
-    if (firstFix) { map.setView(pos, 16); firstFix = false; }
+    if (firstFix && pathDay < 0) { map.setView(pos, 16); firstFix = false; }
+
+    // Today's path grows while the parent is watching
+    if (pathDay === 0 && pathLine && pathPoints.length && lastLocation.time > pathPoints[pathPoints.length - 1].time) {
+      pathPoints.push(lastLocation);
+      pathLine.setLatLngs(pathPoints.map(p => [p.lat, p.lng]));
+      updatePathInfo();
+    }
   }
+
+  // ===================== SAFE ZONES =====================
+  const MAX_ZONES = 10;
+  let placeMode = false, placeCircle = null;
+
+  function distance(a, b) {
+    return L.latLng(a.lat, a.lng).distanceTo(L.latLng(b.lat, b.lng));
+  }
+
+  // The safe zone the child is in now (closest one), or null
+  function zoneAt(loc) {
+    if (!loc || !zones.length) return null;
+    let best = null, bestD = Infinity;
+    zones.forEach(z => {
+      const d = distance(loc, z);
+      if (d <= z.radius && d < bestD) { best = z; bestD = d; }
+    });
+    return best;
+  }
+
+  function drawZones() {
+    if (!map) return;
+    if (!zonesLayer) zonesLayer = L.layerGroup().addTo(map);
+    zonesLayer.clearLayers();
+    zones.forEach(z => {
+      L.circle([z.lat, z.lng], { radius: z.radius, color: "#7C3AED", weight: 2, dashArray: "6 6", fillColor: "#A78BFA", fillOpacity: .12, interactive: false }).addTo(zonesLayer);
+      // Name label on the top edge of the circle, so it does not cover the child's pin
+      L.marker([z.lat + z.radius / 111320, z.lng], {
+        interactive: false,
+        icon: L.divIcon({ className: "", html: `<span class="zoneLabel"><span class="ms">home_pin</span>${esc(z.name)}</span>`, iconSize: [0, 0] })
+      }).addTo(zonesLayer);
+    });
+  }
+
+  function renderZoneList() {
+    $("zonesSub").textContent = "Get an alert when " + (currentCode ? childName(currentCode) : "your child") + " arrives at or leaves these places.";
+    if (!zones.length) {
+      $("zoneList").innerHTML = `<p class="muted" style="text-align:center;font-size:14px;margin-bottom:16px">No safe zones yet. Add home or school.</p>`;
+    } else {
+      $("zoneList").innerHTML = zones.map(z => `
+        <div class="zoneItem">
+          <span class="mIcon"><span class="ms">home_pin</span></span>
+          <button class="mText" data-show="${esc(z.id)}" style="text-align:left"><b>${esc(z.name)}</b><small>${z.radius} m around the pin · tap to see</small></button>
+          <button class="del" data-del="${esc(z.id)}" title="Delete"><span class="ms">delete</span></button>
+        </div>`).join("");
+    }
+    $("zoneList").querySelectorAll("[data-show]").forEach(b => b.addEventListener("click", () => {
+      const z = zones.find(x => x.id === b.dataset.show);
+      if (!z) return;
+      closeSheets();
+      showPath(-1, false);
+      map.fitBounds(L.latLng(z.lat, z.lng).toBounds(z.radius * 2.6), { paddingTopLeft: [20, 90], paddingBottomRight: [20, 330] });
+    }));
+    $("zoneList").querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", async () => {
+      const z = zones.find(x => x.id === b.dataset.del);
+      if (!z || !confirmDelete(b)) return;
+      await saveZones(zones.filter(x => x.id !== z.id), z.name + " deleted");
+    }));
+    $("addZoneBtn").classList.toggle("hidden", zones.length >= MAX_ZONES);
+  }
+
+  // Tap delete twice to be sure (no pop-up dialogs)
+  function confirmDelete(button) {
+    if (button.dataset.sure) return true;
+    button.dataset.sure = "1";
+    button.innerHTML = `<span class="ms">check</span>`;
+    button.style.background = "var(--p)";
+    button.style.color = "white";
+    toast("Tap again to delete");
+    setTimeout(() => renderZoneList(), 3000);
+    return false;
+  }
+
+  async function saveZones(list, message) {
+    try {
+      await setDoc(doc(db, "devices", currentCode), { zones: list }, { merge: true });
+      zones = list;
+      drawZones();
+      renderZoneList();
+      updateLocationUI();
+      updateQuick();
+      toast(message);
+      return true;
+    } catch (e) {
+      toast("Could not save. Check the Firestore rules.");
+      return false;
+    }
+  }
+
+  $("zonesBtn").addEventListener("click", () => { renderZoneList(); openSheet("zonesSheet"); });
+  $("addZoneBtn").addEventListener("click", () => { closeSheets(); enterPlaceMode(); });
+
+  // Where the pin points on the map
+  function pinLatLng() {
+    const size = map.getSize();
+    return map.containerPointToLatLng(L.point(size.x / 2, size.y * 0.38));
+  }
+
+  function enterPlaceMode() {
+    if (!map) return;
+    placeMode = true;
+    showPath(-1, false);
+    $("locCard").classList.add("hidden");
+    $("placeCard").classList.remove("hidden");
+    $("placePin").classList.remove("hidden");
+    $("zoneName").value = "";
+    $("zoneRadius").value = 200;
+
+    // Start with the pin on the child's location
+    if (lastLocation) {
+      map.setView([lastLocation.lat, lastLocation.lng], 16, { animate: false });
+      map.panBy([0, map.getSize().y * 0.12], { animate: false });
+    }
+    placeCircle = L.circle(pinLatLng(), { radius: 200, color: "#7C3AED", weight: 2, fillColor: "#A78BFA", fillOpacity: .2, interactive: false }).addTo(map);
+    map.on("move", movePlaceCircle);
+    updateRadius();
+  }
+
+  function movePlaceCircle() {
+    if (placeCircle) placeCircle.setLatLng(pinLatLng());
+  }
+
+  function exitPlaceMode() {
+    if (!placeMode) return;
+    placeMode = false;
+    if (map) map.off("move", movePlaceCircle);
+    if (placeCircle) { placeCircle.remove(); placeCircle = null; }
+    $("placeCard").classList.add("hidden");
+    $("placePin").classList.add("hidden");
+    updateLocationUI();
+  }
+
+  function updateRadius() {
+    const r = parseInt($("zoneRadius").value);
+    $("zoneRadiusText").textContent = r >= 1000 ? "1 km" : r + " m";
+    if (placeCircle) placeCircle.setRadius(r);
+  }
+  $("zoneRadius").addEventListener("input", updateRadius);
+
+  $("presets").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { $("zoneName").value = b.dataset.name; }));
+  $("zoneCancel").addEventListener("click", exitPlaceMode);
+
+  $("zoneSave").addEventListener("click", async () => {
+    const name = $("zoneName").value.trim();
+    if (!name) { toast("Please enter a place name"); $("zoneName").focus(); return; }
+    if (zones.some(z => z.name.toLowerCase() === name.toLowerCase())) { toast(name + " already exists"); return; }
+    const c = pinLatLng();
+    const zone = {
+      id: Date.now().toString(36),
+      name,
+      lat: Math.round(c.lat * 1e6) / 1e6,
+      lng: Math.round(c.lng * 1e6) / 1e6,
+      radius: parseInt($("zoneRadius").value)
+    };
+    $("zoneSave").disabled = true;
+    const ok = await saveZones([...zones, zone], name + " added");
+    $("zoneSave").disabled = false;
+    if (ok) exitPlaceMode();
+  });
+
+  // ===================== LOCATION HISTORY =====================
+  function markPathButtons() {
+    document.querySelectorAll("#pathRow button").forEach(b => b.classList.toggle("active", parseInt(b.dataset.day) === pathDay));
+  }
+
+  function clearPath() {
+    if (pathLayer) pathLayer.clearLayers();
+    pathLine = null;
+    pathPoints = [];
+    $("pathInfo").classList.add("hidden");
+  }
+
+  function updatePathInfo() {
+    if (!pathPoints.length) return;
+    let meters = 0;
+    for (let i = 1; i < pathPoints.length; i++) meters += distance(pathPoints[i - 1], pathPoints[i]);
+    const km = meters >= 1000 ? (meters / 1000).toFixed(1) + " km" : Math.round(meters) + " m";
+    const t = (ms) => new Date(ms).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    $("pathText").textContent = km + " travelled · " + t(pathPoints[0].time) + " – " + t(pathPoints[pathPoints.length - 1].time);
+    $("pathInfo").classList.remove("hidden");
+  }
+
+  // day: -1 = live (no path), 0 = today, 1 = yesterday
+  async function showPath(day, fit = true) {
+    pathDay = day;
+    markPathButtons();
+    clearPath();
+    if (day < 0 || !map || !currentCode) {
+      if (fit) centerMap();
+      return;
+    }
+
+    const code = currentCode;
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    start.setDate(start.getDate() - day);
+    const end = start.getTime() + 24 * 60 * 60 * 1000;
+
+    $("pathText").textContent = "Loading...";
+    $("pathInfo").classList.remove("hidden");
+
+    let points = [];
+    try {
+      const snap = await getDocs(query(
+        collection(db, "devices", code, "locations"),
+        where("time", ">=", start.getTime()),
+        where("time", "<", end),
+        orderBy("time"),
+        limit(3000)
+      ));
+      points = snap.docs.map(d => d.data()).filter(p => typeof p.lat === "number" && (p.accuracy || 0) <= 100);
+    } catch (e) {
+      $("pathText").textContent = "Could not load the history";
+      return;
+    }
+    if (code !== currentCode || day !== pathDay) return;   // the parent changed something while loading
+
+    if (points.length < 2) {
+      $("pathText").textContent = day === 0 ? "No movement saved today yet" : "No location history for yesterday";
+      return;
+    }
+
+    pathPoints = points;
+    if (!pathLayer) pathLayer = L.layerGroup().addTo(map);
+    const latlngs = points.map(p => [p.lat, p.lng]);
+    L.polyline(latlngs, { color: "#C4B5FD", weight: 10, opacity: .6, lineCap: "round", lineJoin: "round", interactive: false }).addTo(pathLayer);
+    pathLine = L.polyline(latlngs, { color: "#7C3AED", weight: 4, opacity: .95, lineCap: "round", lineJoin: "round", interactive: false }).addTo(pathLayer);
+    L.marker(latlngs[0], { interactive: false, icon: L.divIcon({ className: "", html: `<div class="startDot"></div>`, iconSize: [14, 14], iconAnchor: [7, 7] }) }).addTo(pathLayer);
+    updatePathInfo();
+    if (fit) map.fitBounds(pathLine.getBounds(), { paddingTopLeft: [30, 100], paddingBottomRight: [30, 380], maxZoom: 17 });
+  }
+
+  document.querySelectorAll("#pathRow button").forEach(b => b.addEventListener("click", () => showPath(parseInt(b.dataset.day))));
 
   // ===================== CONTROLS: APPS =====================
   function renderAppList() {
@@ -1072,8 +1960,10 @@
       let tags = "";
       if (rule.blocked) tags += `<span class="tag dark"><span class="ms">block</span>Blocked</span>`;
       else if (rule.limitMinutes > 0) {
-        const over = used >= rule.limitMinutes;
+        const extra = extraToday(a.package);
+        const over = used >= rule.limitMinutes + extra;
         tags += `<span class="tag ${over ? "dark" : ""}"><span class="ms">hourglass_top</span>${over ? "Limit reached" : fmt(rule.limitMinutes) + " a day"}</span>`;
+        if (extra > 0) tags += `<span class="tag"><span class="ms">more_time</span>+${fmt(extra)} today</span>`;
       }
       return `<button class="appPill" data-pkg="${esc(a.package)}">
         <div class="pillFill" style="width:${pct}%"></div>
@@ -1188,6 +2078,848 @@
     saveWeb({ blockAdult: e.target.checked, blockedSites: webRules.blockedSites });
   });
 
+  // ===================== SCHEDULE: BEDTIME + STUDY TIME =====================
+  const SCHED_DEFAULTS = {
+    bedtime: { enabled: false, start: "21:00", end: "06:00", days: [0, 1, 2, 3, 4, 5, 6] },
+    study:   { enabled: false, start: "16:00", end: "18:00", days: [1, 2, 3, 4, 5] }
+  };
+  const SCHED_NAMES = { bedtime: "Bedtime", study: "Study time" };
+  const DAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
+  const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+  const schedOf = (type) => ({ ...SCHED_DEFAULTS[type], ...(schedules[type] || {}) });
+  const toMinutes = (t) => { const [h, m] = String(t).split(":").map(Number); return h * 60 + m; };
+
+  // Is this schedule running right now? (also works for overnight times like 21:00 - 06:00)
+  function scheduleActive(s) {
+    if (!s.enabled) return false;
+    const now = new Date();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const today = now.getDay(), yesterday = (today + 6) % 7;
+    const start = toMinutes(s.start), end = toMinutes(s.end);
+    if (start < end) return s.days.includes(today) && mins >= start && mins < end;
+    return (s.days.includes(today) && mins >= start) || (s.days.includes(yesterday) && mins < end);
+  }
+
+  function renderSchedule() {
+    ["bedtime", "study"].forEach(type => {
+      const s = schedOf(type);
+      const card = $("sched-" + type);
+      card.classList.toggle("off", !s.enabled);
+      card.querySelector("[data-on]").checked = !!s.enabled;
+      if (!card.contains(document.activeElement)) {     // do not change a time while the parent is typing it
+        card.querySelector("[data-start]").value = s.start;
+        card.querySelector("[data-end]").value = s.end;
+      }
+      card.querySelector("[data-now]").classList.toggle("hidden", !scheduleActive(s));
+      card.querySelector("[data-days]").innerHTML = DAY_LETTERS.map((l, i) =>
+        `<button class="${s.days.includes(i) ? "on" : ""}" data-day="${i}" title="${DAY_NAMES[i]}">${l}</button>`).join("");
+    });
+
+    $("allowList").innerHTML = allowedApps.length
+      ? allowedApps.map(pkg => `<span class="siteChip"><span class="ms">check_circle</span>${esc(appNameOf(pkg))}<button data-unallow="${esc(pkg)}" title="Remove"><span class="ms">close</span></button></span>`).join("")
+      : `<p class="muted" style="font-size:14px">No apps chosen yet.</p>`;
+    $("allowList").querySelectorAll("[data-unallow]").forEach(b => b.addEventListener("click", () =>
+      saveAllowed(allowedApps.filter(p => p !== b.dataset.unallow))));
+  }
+
+  async function saveSchedule(type, changes) {
+    if (!currentCode) return;
+    const s = { ...schedOf(type), ...changes };
+    if (s.start === s.end) { toast("Start and end time cannot be the same"); renderSchedule(); return; }
+    if (!s.days.length) { toast("Choose at least one day"); renderSchedule(); return; }
+    try {
+      await setDoc(doc(db, "devices", currentCode), { schedules: { [type]: s } }, { merge: true });
+      schedules[type] = s;
+      renderSchedule();
+      toast("enabled" in changes ? SCHED_NAMES[type] + (s.enabled ? " is on" : " is off") : "Saved");
+    } catch (e) {
+      toast("Could not save. Check the Firestore rules.");
+      renderSchedule();
+    }
+  }
+
+  ["bedtime", "study"].forEach(type => {
+    const card = $("sched-" + type);
+    card.querySelector("[data-on]").addEventListener("change", (e) => saveSchedule(type, { enabled: e.target.checked }));
+    card.querySelector("[data-start]").addEventListener("change", (e) => { if (e.target.value) saveSchedule(type, { start: e.target.value }); });
+    card.querySelector("[data-end]").addEventListener("change", (e) => { if (e.target.value) saveSchedule(type, { end: e.target.value }); });
+    card.querySelector("[data-days]").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-day]");
+      if (!b) return;
+      const day = parseInt(b.dataset.day);
+      const days = schedOf(type).days;
+      saveSchedule(type, { days: days.includes(day) ? days.filter(d => d !== day) : [...days, day].sort() });
+    });
+  });
+
+  // ----- Always allowed apps -----
+  let picked = new Set();
+
+  function renderPickList() {
+    const search = $("pickSearch").value.trim().toLowerCase();
+    const apps = installedApps.filter(a => a.name.toLowerCase().includes(search));
+    if (!apps.length) {
+      $("pickList").innerHTML = `<p class="muted" style="text-align:center;padding:20px">No apps found.</p>`;
+      return;
+    }
+    $("pickList").innerHTML = apps.map(a => `
+      <label class="pickRow">
+        <div class="appIcon" style="background:${colorFor(a.package)}">${esc(initial(a.name))}</div>
+        <b>${esc(a.name)}</b>
+        <span class="switch"><input type="checkbox" data-pick="${esc(a.package)}" ${picked.has(a.package) ? "checked" : ""}><span></span></span>
+      </label>`).join("");
+    $("pickList").querySelectorAll("[data-pick]").forEach(c => c.addEventListener("change", () => {
+      if (c.checked) picked.add(c.dataset.pick); else picked.delete(c.dataset.pick);
+    }));
+  }
+
+  $("allowBtn").addEventListener("click", () => {
+    if (!installedApps.length) { toast("No apps yet. Open KidSafe on the child's phone."); return; }
+    picked = new Set(allowedApps);
+    $("pickSearch").value = "";
+    renderPickList();
+    openSheet("allowSheet");
+  });
+  $("pickSearch").addEventListener("input", renderPickList);
+  $("pickSave").addEventListener("click", async () => {
+    if (await saveAllowed([...picked])) closeSheets();
+  });
+
+  async function saveAllowed(list) {
+    try {
+      await setDoc(doc(db, "devices", currentCode), { allowedApps: list }, { merge: true });
+      allowedApps = list;
+      renderSchedule();
+      toast("Saved");
+      return true;
+    } catch (e) {
+      toast("Could not save. Check the Firestore rules.");
+      return false;
+    }
+  }
+
+  // ===================== ASK FOR MORE TIME =====================
+  // Extra minutes the parent gave today for one app
+  function extraToday(pkg) {
+    const e = extraTime[pkg];
+    return e && e.date === dateKey(new Date()) ? (e.minutes || 0) : 0;
+  }
+
+  function renderRequests() {
+    const pending = requests.filter(r => !answers[r.id] && Date.now() - r.time < 12 * 60 * 60 * 1000);
+    $("reqCard").classList.toggle("hidden", pending.length === 0);
+    $("reqCount").textContent = pending.length + " new";
+    $("reqList").innerHTML = pending.map(r => `
+      <div class="reqItem">
+        <div class="appIcon" style="background:${colorFor(r.package)}">${esc(initial(r.appName))}</div>
+        <div class="appMid">
+          <b>${esc(r.appName)} · +${fmt(r.minutes)}</b>
+          <small>Asked ${timeAgo(r.time).toLowerCase()} · used ${fmt(usageToday[r.package] || 0)} today</small>
+          <div class="reqBtns">
+            <button class="no" data-deny="${esc(r.id)}"><span class="ms">close</span> Deny</button>
+            <button class="yes" data-approve="${esc(r.id)}"><span class="ms">check</span> Approve</button>
+          </div>
+        </div>
+      </div>`).join("");
+    $("reqList").querySelectorAll("[data-approve]").forEach(b => b.addEventListener("click", () => answerRequest(b.dataset.approve, true)));
+    $("reqList").querySelectorAll("[data-deny]").forEach(b => b.addEventListener("click", () => answerRequest(b.dataset.deny, false)));
+  }
+
+  async function answerRequest(id, approve) {
+    const r = requests.find(x => x.id === id);
+    if (!r || !currentCode) return;
+    const data = { answers: { [id]: { status: approve ? "approved" : "denied", time: Date.now() } } };
+    if (approve) {
+      data.extraTime = { [r.package]: { date: dateKey(new Date()), minutes: extraToday(r.package) + r.minutes } };
+    }
+    try {
+      await setDoc(doc(db, "devices", currentCode), data, { merge: true });
+      answers[id] = data.answers[id];
+      if (approve) extraTime[r.package] = data.extraTime[r.package];
+      renderRequests();
+      renderAppList();
+      toast(approve ? "Approved: +" + fmt(r.minutes) + " on " + r.appName : "Request denied");
+    } catch (e) {
+      toast("Could not save. Check the Firestore rules.");
+    }
+  }
+
+  // ===================== PHONE STATUS =====================
+  function renderStatus() {
+    const s = phoneStatus;
+    $("phoneWaiting").classList.toggle("hidden", !!s);
+    $("phoneInfo").classList.toggle("hidden", !s);
+    if (!s) { $("phoneUpdated").textContent = "-"; return; }
+
+    $("phoneUpdated").textContent = timeAgo(s.time);
+
+    // Battery
+    const b = s.battery;
+    $("batteryText").textContent = b >= 0 ? b + "%" + (s.charging ? " ⚡" : "") : "-";
+    $("batteryFill").style.width = (b >= 0 ? b : 0) + "%";
+    $("batteryFill").className = b >= 0 && b <= 15 ? "low" : "";
+    $("batteryIcon").textContent = s.charging ? "battery_charging_full"
+      : b <= 15 ? "battery_alert" : b <= 50 ? "battery_4_bar" : "battery_full";
+
+    // Internet
+    const nets = { wifi: ["wifi", "Wi-Fi"], mobile: ["signal_cellular_alt", "Mobile data"], offline: ["wifi_off", "Offline"] };
+    const net = nets[s.network] || ["public", "Other"];
+    $("networkIcon").textContent = net[0];
+    $("networkText").textContent = net[1];
+
+    // Permissions
+    const perms = [
+      ["location", "Location"], ["gps", "GPS"], ["usage", "Usage access"],
+      ["overlay", "App limits"], ["webFilter", "Web filter"], ["notifications", "Notifications"]
+    ];
+    $("permChips").innerHTML = perms.map(([key, label]) => {
+      const on = s[key] === true;
+      return `<span class="permChip ${on ? "" : "off"}"><span class="ms">${on ? "check_circle" : "error"}</span>${label}</span>`;
+    }).join("");
+  }
+
+  // ===================== ALERTS =====================
+  const alertTypes = {
+    sos:     { icon: "sos",            title: "SOS alert" },
+    safe:    { icon: "verified_user",  title: "Safe again" },
+    tamper:  { icon: "gpp_maybe",      title: "Setting turned off" },
+    battery: { icon: "battery_alert",  title: "Low battery" },
+    zone_enter: { icon: "where_to_vote", title: "Arrived at a safe zone" },
+    zone_exit:  { icon: "directions_walk", title: "Left a safe zone" },
+    request:    { icon: "more_time", title: "Asks for more time" }
+  };
+  const seenKey = () => "kidsafe_alerts_seen_" + currentCode;
+  const lastSeenAlert = () => parseInt(localStorage.getItem(seenKey()) || "0");
+
+  function renderAlerts() {
+    const seen = lastSeenAlert();
+    const unread = alerts.filter(a => a.time > seen).length;
+    $("bellBadge").textContent = unread > 9 ? "9+" : unread;
+    $("bellBadge").classList.toggle("hidden", unread === 0);
+    $("alertsCount").textContent = unread + " new";
+    $("alertsTitle").textContent = currentCode ? childName(currentCode) + "'s alerts" : "Alerts";
+
+    if (!alerts.length) {
+      $("alertList").innerHTML = `<div class="empty"><div class="emptyIcon"><span class="ms">notifications_off</span></div><h3>No alerts yet</h3><p>SOS, low battery and changed settings will show here.</p></div>`;
+      return;
+    }
+    $("alertList").innerHTML = alerts.map(a => {
+      const t = alertTypes[a.type] || { icon: "info", title: "Alert" };
+      const isNew = a.time > seen;
+      const when = new Date(a.time);
+      const sameDay = when.toDateString() === new Date().toDateString();
+      const time = sameDay ? when.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+                           : when.toLocaleDateString([], { day: "numeric", month: "short" });
+      return `<div class="alertItem ${isNew ? "unread" : ""}">
+        <div class="alertIcon ${esc(a.type)}"><span class="ms">${t.icon}</span></div>
+        <div class="alertText">
+          <div class="alertTop"><b>${isNew ? '<span class="unreadDot"></span>' : ""}${esc(t.title)}</b><small>${esc(time)}</small></div>
+          <p>${esc(a.message)}</p>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  $("bellBtn").addEventListener("click", () => {
+    renderAlerts();
+    updateNotifyBox();
+    openSheet("alertsSheet");
+    // Everything shown now counts as read
+    if (alerts.length) localStorage.setItem(seenKey(), String(Math.max(...alerts.map(a => a.time))));
+    setTimeout(renderAlerts, 1500);
+  });
+
+  // Phone notifications (work while the app is open or in the background)
+  function updateNotifyBox() {
+    const show = "Notification" in window && Notification.permission === "default";
+    $("notifyBox").classList.toggle("hidden", !show);
+  }
+  $("notifyBtn").addEventListener("click", async () => {
+    await Notification.requestPermission();
+    updateNotifyBox();
+    if (Notification.permission === "granted") toast("Notifications are on");
+  });
+
+  async function notifyNewAlert(code, a) {
+    const t = alertTypes[a.type] || { title: "Alert" };
+    toast(childName(code) + ": " + t.title);
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    try {
+      const reg = await navigator.serviceWorker.getRegistration();
+      const title = childName(code) + " · " + t.title;
+      if (reg) reg.showNotification(title, { body: a.message, icon: "icon-192.png", badge: "icon-192.png", tag: a.id, vibrate: [200, 100, 200] });
+      else new Notification(title, { body: a.message, icon: "icon-192.png" });
+    } catch (e) { /* ignore */ }
+  }
+
+  // ===================== SOS ALARM =====================
+  let sosActive = null;        // { code, name, time, lat, lng }
+  const SOS_MAX_AGE = 24 * 60 * 60 * 1000;
+
+  function checkSos() {
+    const active = children.find(c => c.sos && c.sos.active && Date.now() - c.sos.time < SOS_MAX_AGE);
+    if (!active) {
+      sosActive = null;
+      hideSosOverlay();
+      $("sosBanner").classList.add("hidden");
+      return;
+    }
+    const isNew = !sosActive || sosActive.time !== active.sos.time || sosActive.code !== active.code;
+    sosActive = { code: active.code, name: active.name, time: active.sos.time, lat: active.sos.lat, lng: active.sos.lng };
+
+    $("sosBanner").classList.remove("hidden");
+    $("sosBannerTitle").textContent = active.name + " pressed SOS";
+    $("sosBannerTime").textContent = timeAgo(sosActive.time);
+
+    const silenced = localStorage.getItem("kidsafe_sos_silenced") === active.code + ":" + sosActive.time;
+    if (isNew && !silenced) showSosOverlay();
+  }
+
+  function showSosOverlay() {
+    if (!sosActive) return;
+    $("sosTitle").textContent = sosActive.name + " needs help!";
+    $("sosTime").textContent = "Pressed SOS " + timeAgo(sosActive.time).toLowerCase();
+    setAvatar($("sosAv"), childPhoto(sosActive.code), initial(sosActive.name), sosActive.code);
+    $("sosOverlay").classList.remove("hidden");
+    startAlarm();
+  }
+
+  function hideSosOverlay() {
+    $("sosOverlay").classList.add("hidden");
+    stopAlarm();
+  }
+
+  function silenceSos() {
+    if (sosActive) localStorage.setItem("kidsafe_sos_silenced", sosActive.code + ":" + sosActive.time);
+    hideSosOverlay();
+  }
+
+  $("sosSilenceBtn").addEventListener("click", silenceSos);
+  $("sosBannerBtn").addEventListener("click", showSosOverlay);
+
+  $("sosMapBtn").addEventListener("click", () => {
+    const code = sosActive && sosActive.code;
+    silenceSos();
+    if (!code) return;
+    if (code !== currentCode) openDevice(code);
+    showTab("location");
+  });
+
+  $("sosSafeBtn").addEventListener("click", async () => {
+    if (!sosActive) return;
+    try {
+      await setDoc(doc(db, "devices", sosActive.code),
+        { sos: { active: false, time: Date.now(), by: "parent" } }, { merge: true });
+      toast("Marked as safe");
+    } catch (e) {
+      toast("Could not save");
+    }
+    silenceSos();
+  });
+
+  // Alarm sound made with the Web Audio API (no sound file needed)
+  let audioCtx = null;
+  let alarmTimer = null;
+
+  function unlockAudio() {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      audioCtx.resume();
+    } catch (e) { /* no audio */ }
+  }
+  // Browsers only allow sound after the user has touched the page once
+  document.addEventListener("pointerdown", unlockAudio, { once: true });
+
+  function beep() {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "square";
+    osc.frequency.setValueAtTime(880, now);
+    osc.frequency.setValueAtTime(660, now + 0.25);
+    gain.gain.setValueAtTime(0.18, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.5);
+  }
+
+  function startAlarm() {
+    unlockAudio();
+    clearInterval(alarmTimer);
+    beep();
+    alarmTimer = setInterval(beep, 900);
+    if (navigator.vibrate) navigator.vibrate([500, 250, 500, 250, 500, 250, 500]);
+  }
+
+  function stopAlarm() {
+    clearInterval(alarmTimer);
+    alarmTimer = null;
+    if (navigator.vibrate) navigator.vibrate(0);
+  }
+
+  // ===================== PARENT PROFILE =====================
+  async function loadParentProfile(uid) {
+    try {
+      const s = await getDoc(doc(db, "parents", uid));
+      if (s.exists()) {
+        parentProfile.name = s.data().name || null;
+        parentProfile.photo = safePhoto(s.data().photo);
+      }
+    } catch (e) { /* no profile yet */ }
+    renderParent();
+  }
+
+  function renderParent() {
+    const name = parentProfile.name || defaultParentName;
+    $("parentName").textContent = name;
+    $("profileName").textContent = name;
+    setAvatar($("parentAvatar"), parentProfile.photo, initial(name), null);
+    setAvatar($("profileAvatar"), parentProfile.photo, initial(name), null);
+  }
+
+  // ===================== EDIT PROFILE SHEET =====================
+  let editTarget = null;     // { type: "parent" } or { type: "child", code }
+  let pending = undefined;   // undefined = photo not changed, null = removed, object = new processed photo
+
+  function openEditSheet(target) {
+    editTarget = target;
+    pending = undefined;
+    $("pipeCard").classList.add("hidden");
+    if (target.type === "parent") {
+      $("psTitle").textContent = "Edit your profile";
+      $("psName").value = parentProfile.name || defaultParentName;
+      $("psName").placeholder = "Your name";
+    } else {
+      const name = childName(target.code);
+      $("psTitle").textContent = "Edit " + name + "'s profile";
+      $("psName").value = name;
+      $("psName").placeholder = "Child's name";
+    }
+    $("parentsBox").classList.toggle("hidden", target.type !== "child");
+    if (target.type === "child") renderParentList();
+    paintSheetPhoto();
+    openSheet("profileSheet");
+  }
+
+  // ===================== TWO PARENTS =====================
+  const MAX_PARENTS = 4;
+  const myName = () => parentProfile.name || defaultParentName;
+  const findChild = (code) => children.find(c => c.code === code);
+
+  // Every parent of a child: the one who added the phone first, then the others
+  function allParents(c) {
+    const list = c.parentUid ? [c.parentUid] : [];
+    c.parentUids.forEach(u => { if (!list.includes(u)) list.push(u); });
+    return list;
+  }
+
+  function renderParentList() {
+    const c = findChild(editTarget.code);
+    if (!c) return;
+    const me = currentUser.uid;
+    const list = allParents(c);
+    $("parentList").innerHTML = list.map(u => {
+      const isMe = u === me;
+      const name = isMe ? myName() : (c.parentNames[u] || "Parent");
+      const role = u === c.parentUid ? "Added this phone" : "Joined with an invite";
+      // The parent who added the phone cannot be removed. Others can be removed, or can leave.
+      const action = u === c.parentUid ? "" :
+        `<button class="linkBtn" data-remove="${esc(u)}">${isMe ? "Leave" : "Remove"}</button>`;
+      const photo = isMe ? parentProfile.photo : null;
+      const style = photo ? `background:center/cover no-repeat url(${photo})` : `background:${colorFor(u)}`;
+      return `<div class="parentRow">
+        <span class="avatar" style="${style}">${photo ? "" : esc(initial(name))}</span>
+        <span class="mText"><b>${esc(name)}${isMe ? " (you)" : ""}</b><small>${role}</small></span>
+        ${action}
+      </div>`;
+    }).join("");
+    $("parentList").querySelectorAll("[data-remove]").forEach(b => b.addEventListener("click", () => removeParent(c, b.dataset.remove, b)));
+    $("inviteBtn").classList.toggle("hidden", list.length >= MAX_PARENTS);
+  }
+
+  async function removeParent(c, uid, button) {
+    // Tap twice to be sure
+    if (!button.dataset.sure) {
+      button.dataset.sure = "1";
+      button.textContent = "Tap again";
+      setTimeout(() => { if (editTarget && editTarget.type === "child") renderParentList(); }, 3000);
+      return;
+    }
+    try {
+      await updateDoc(doc(db, "devices", c.code), {
+        parentUids: arrayRemove(uid),
+        ["parentNames." + uid]: deleteField()
+      });
+      if (uid === currentUser.uid) {
+        closeSheets();
+        toast("You left " + c.name + "'s profile");
+      } else {
+        toast("Parent removed");
+      }
+    } catch (e) {
+      toast("Could not save. Check the Firestore rules.");
+    }
+  }
+
+  // ----- Invite another parent -----
+  function newInviteCode() {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const bytes = crypto.getRandomValues(new Uint8Array(8));
+    return [...bytes].map(b => chars[b % chars.length]).join("");
+  }
+
+  $("inviteBtn").addEventListener("click", async () => {
+    const c = findChild(editTarget.code);
+    if (!c) return;
+    $("inviteTitle").textContent = "Invite a parent for " + c.name;
+
+    // Use the old code if it is still valid for at least 1 more hour
+    let invite = c.invite && c.invite.expires > Date.now() + 60 * 60 * 1000 ? c.invite : null;
+    $("inviteBtn").disabled = true;
+    try {
+      if (!invite) {
+        invite = { code: newInviteCode(), expires: Date.now() + 24 * 60 * 60 * 1000 };
+        await setDoc(doc(db, "invites", invite.code), {
+          device: c.code,
+          childName: c.name,
+          createdBy: currentUser.uid,
+          createdByName: myName(),
+          expires: invite.expires
+        });
+        await setDoc(doc(db, "devices", c.code), {
+          invite,
+          parentUids: arrayUnion(currentUser.uid),
+          parentNames: { [currentUser.uid]: myName() }
+        }, { merge: true });
+        c.invite = invite;
+      }
+      $("inviteCode").textContent = invite.code;
+      const hours = Math.max(1, Math.round((invite.expires - Date.now()) / 3600000));
+      $("inviteNote").textContent = "Valid for " + hours + " hours · can be used once";
+      openSheet("inviteSheet");
+    } catch (e) {
+      toast("Could not create an invite. Check the Firestore rules.");
+    }
+    $("inviteBtn").disabled = false;
+  });
+
+  $("inviteDone").addEventListener("click", () => $("inviteSheet").classList.remove("show"));
+
+  $("inviteShare").addEventListener("click", async () => {
+    const code = $("inviteCode").textContent;
+    const text = "Join me on KidSafe to look after " + childName(editTarget.code) + ". Open " + location.origin
+      + ", go to Profile > Join with an invite code, and type: " + code;
+    try {
+      if (navigator.share) { await navigator.share({ title: "KidSafe invite", text }); return; }
+      await navigator.clipboard.writeText(text);
+      toast("Invite copied");
+    } catch (e) { /* the share menu was closed */ }
+  });
+
+  // ----- Join with an invite code -----
+  function openJoinSheet() {
+    closeSheets();
+    $("joinStatus").textContent = "";
+    $("joinCode").value = "";
+    openSheet("joinSheet");
+  }
+  ["emptyJoinBtn", "profileJoinBtn", "addJoinBtn"].forEach(id => $(id).addEventListener("click", openJoinSheet));
+
+  $("joinBtn").addEventListener("click", async () => {
+    const code = $("joinCode").value.trim().toUpperCase();
+    const msg = $("joinStatus");
+    msg.style.color = "#DC2626";
+    if (code.length !== 8) { msg.textContent = "The invite code must have 8 characters."; return; }
+
+    msg.style.color = "var(--muted)";
+    msg.textContent = "Joining...";
+    try {
+      const s = await getDoc(doc(db, "invites", code));
+      if (!s.exists()) throw new Error("not-found");
+      const inv = s.data();
+      if (inv.expires < Date.now()) throw new Error("expired");
+      if (children.some(c => c.code === inv.device)) throw new Error("already");
+
+      // The security rules check the code, add this parent and remove the used invite
+      await updateDoc(doc(db, "devices", inv.device), {
+        parentUids: arrayUnion(currentUser.uid),
+        ["parentNames." + currentUser.uid]: myName(),
+        invite: deleteField(),
+        joinCode: code
+      });
+      closeSheets();
+      toast("You can now see " + inv.childName + "!");
+      localStorage.setItem("kidsafe_code", inv.device);
+      showTab("home");
+    } catch (e) {
+      msg.style.color = "#DC2626";
+      msg.textContent = e.message === "expired" ? "This invite has expired. Ask for a new one."
+        : e.message === "already" ? "You can already see this child."
+        : e.message === "not-found" ? "Invite code not found. Check the letters."
+        : "Could not join. The invite may be used already. Ask for a new one.";
+    }
+  });
+  $("editParentBtn").addEventListener("click", () => openEditSheet({ type: "parent" }));
+  $("editParentBtn2").addEventListener("click", () => openEditSheet({ type: "parent" }));
+
+  function sheetPhoto() {
+    if (pending !== undefined) return pending ? pending.photo : null;
+    return editTarget.type === "parent" ? parentProfile.photo : childPhoto(editTarget.code);
+  }
+
+  function paintSheetPhoto() {
+    const photo = sheetPhoto();
+    const colorKey = editTarget.type === "child" ? editTarget.code : null;
+    setAvatar($("psPhoto"), photo, initial($("psName").value || "?"), colorKey);
+    $("psRemove").classList.toggle("hidden", !photo);
+  }
+  $("psName").addEventListener("input", paintSheetPhoto);
+
+  $("psRemove").addEventListener("click", () => {
+    pending = null;
+    $("pipeCard").classList.add("hidden");
+    paintSheetPhoto();
+  });
+
+  // Steps 1 + 2 run as soon as a picture is chosen, then the crop editor opens
+  let original = null;       // { bitmap, bytes, type, width, height, decodeMs }
+
+  $("psFile").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    const error = validateImage(file);
+    if (error) { toast(error); return; }
+
+    const started = performance.now();
+    try {
+      const bitmap = await decodeImage(file);
+      original = {
+        bitmap,
+        bytes: file.size,
+        type: file.type.replace("image/", "").toUpperCase(),
+        width: bitmap.width,
+        height: bitmap.height,
+        decodeMs: performance.now() - started
+      };
+      openCrop();
+    } catch (err) {
+      toast("Could not read this picture");
+    }
+  });
+
+  // ===================== CROP EDITOR (step 3) =====================
+  const VIEW = 280;          // crop box size in CSS pixels
+  const RING = 8;            // the circle starts 8px inside the box
+  let crop = { scale: 1, base: 1, x: 0, y: 0 };
+  const cropCanvas = $("cropCanvas");
+  const cropCtx = cropCanvas.getContext("2d");
+
+  function openCrop() {
+    const dpr = window.devicePixelRatio || 1;
+    cropCanvas.width = cropCanvas.height = Math.round(VIEW * dpr);
+    cropCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const { width, height } = original;
+    crop.base = VIEW / Math.min(width, height);      // "cover" the box
+    crop.scale = crop.base;
+    crop.x = (VIEW - width * crop.scale) / 2;
+    crop.y = (VIEW - height * crop.scale) / 2;
+    $("cropZoom").value = 1;
+    drawCrop();
+    openSheet("cropSheet");
+  }
+
+  function clampCrop() {
+    const w = original.width * crop.scale;
+    const h = original.height * crop.scale;
+    crop.x = Math.min(0, Math.max(VIEW - w, crop.x));
+    crop.y = Math.min(0, Math.max(VIEW - h, crop.y));
+  }
+
+  function drawCrop() {
+    clampCrop();
+    cropCtx.clearRect(0, 0, VIEW, VIEW);
+    cropCtx.imageSmoothingQuality = "high";
+    cropCtx.drawImage(original.bitmap, crop.x, crop.y, original.width * crop.scale, original.height * crop.scale);
+  }
+
+  // Zoom while keeping the point (px, py) of the box in the same place
+  function zoomTo(zoom, px = VIEW / 2, py = VIEW / 2) {
+    zoom = Math.min(4, Math.max(1, zoom));
+    const newScale = crop.base * zoom;
+    const imgX = (px - crop.x) / crop.scale;
+    const imgY = (py - crop.y) / crop.scale;
+    crop.scale = newScale;
+    crop.x = px - imgX * newScale;
+    crop.y = py - imgY * newScale;
+    $("cropZoom").value = zoom;
+    drawCrop();
+  }
+
+  $("cropZoom").addEventListener("input", (e) => zoomTo(parseFloat(e.target.value)));
+
+  // Drag with one finger / mouse, pinch with two fingers
+  const pointers = new Map();
+  let pinchStart = null;
+
+  function boxPoint(e) {
+    const r = $("cropBox").getBoundingClientRect();
+    return { x: (e.clientX - r.left) * (VIEW / r.width), y: (e.clientY - r.top) * (VIEW / r.height) };
+  }
+
+  $("cropBox").addEventListener("pointerdown", (e) => {
+    $("cropBox").setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, boxPoint(e));
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinchStart = { dist: Math.hypot(a.x - b.x, a.y - b.y), zoom: crop.scale / crop.base };
+    }
+  });
+
+  $("cropBox").addEventListener("pointermove", (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    const prev = pointers.get(e.pointerId);
+    const now = boxPoint(e);
+    pointers.set(e.pointerId, now);
+
+    if (pointers.size === 1) {
+      crop.x += now.x - prev.x;
+      crop.y += now.y - prev.y;
+      drawCrop();
+    } else if (pointers.size === 2 && pinchStart) {
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      zoomTo(pinchStart.zoom * dist / pinchStart.dist, (a.x + b.x) / 2, (a.y + b.y) / 2);
+    }
+  });
+
+  const endPointer = (e) => {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinchStart = null;
+  };
+  $("cropBox").addEventListener("pointerup", endPointer);
+  $("cropBox").addEventListener("pointercancel", endPointer);
+
+  $("cropBox").addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const p = boxPoint(e);
+    zoomTo(crop.scale / crop.base * (e.deltaY < 0 ? 1.1 : 0.9), p.x, p.y);
+  }, { passive: false });
+
+  $("cropCancel").addEventListener("click", () => $("cropSheet").classList.remove("show"));
+
+  // Steps 4 + 5 run when the parent taps "Use photo"
+  $("cropDone").addEventListener("click", () => {
+    const started = performance.now();
+
+    // The part of the original picture that is inside the circle
+    const sx = (RING - crop.x) / crop.scale;
+    const sy = (RING - crop.y) / crop.scale;
+    const sSize = (VIEW - RING * 2) / crop.scale;
+
+    const big = compress(resizeSquare(original.bitmap, sx, sy, sSize, PHOTO_SIZE), PHOTO_MAX_BYTES);
+    const small = compress(resizeSquare(original.bitmap, sx, sy, sSize, THUMB_SIZE), THUMB_MAX_BYTES);
+    const ms = Math.round(performance.now() - started + original.decodeMs);
+
+    pending = {
+      photo: big.url,
+      thumb: small.url,
+      info: {
+        originalBytes: original.bytes,
+        originalSize: original.width + "x" + original.height,
+        originalType: original.type,
+        savedBytes: big.bytes,
+        thumbBytes: small.bytes,
+        format: big.type.replace("image/", "").toUpperCase(),
+        quality: big.quality,
+        processingMs: ms,
+        processedAt: Date.now()
+      }
+    };
+
+    $("cropSheet").classList.remove("show");
+    paintSheetPhoto();
+    showPipeline(pending.info, Math.round(Math.max(sSize, 1)));
+  });
+
+  // Show what the pipeline did, step by step
+  function showPipeline(info, cropPx) {
+    const steps = [
+      ["verified", "Validated"],
+      ["screen_rotation", "Auto-rotated"],
+      ["crop", "Cropped " + cropPx + "px"],
+      ["photo_size_select_small", "Resized " + PHOTO_SIZE + " + " + THUMB_SIZE + "px"],
+      ["compress", info.format + " " + info.quality + "%"]
+    ];
+    $("pipeSteps").innerHTML = steps.map(([icon, text], i) =>
+      `<span class="pipeStep" style="animation-delay:${i * 0.12}s"><span class="ms">check_circle</span>${esc(text)}</span>`).join("");
+
+    $("pipeOrig").textContent = formatBytes(info.originalBytes);
+    $("pipeOrigInfo").textContent = info.originalSize.replace("x", " × ") + " · " + info.originalType;
+    $("pipeNew").textContent = formatBytes(info.savedBytes);
+    $("pipeNewInfo").textContent = PHOTO_SIZE + " × " + PHOTO_SIZE + " · " + info.format;
+
+    const saved = Math.max(0, 1 - info.savedBytes / info.originalBytes);
+    const pct = saved * 100;
+    const pctText = pct >= 99 ? Math.min(99.9, Math.floor(pct * 10) / 10).toFixed(1) : Math.round(pct);
+    $("pipeNote").textContent = pctText + "% smaller · processed in " + info.processingMs + " ms on this device";
+    $("pipeCard").classList.remove("hidden");
+    $("pipeBarFill").style.width = "100%";
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      $("pipeBarFill").style.width = Math.max(2, (1 - saved) * 100) + "%";
+    }));
+  }
+
+  // ===================== SAVE PROFILE (step 6) =====================
+  $("psSave").addEventListener("click", async () => {
+    const name = $("psName").value.trim();
+    if (!name) { toast("Please enter a name"); return; }
+    $("psSave").disabled = true;
+
+    try {
+      if (editTarget.type === "parent") {
+        const data = { name };
+        if (pending !== undefined) {
+          data.photo = pending ? pending.photo : null;
+          data.thumb = pending ? pending.thumb : null;
+          data.photoInfo = pending ? pending.info : null;
+        }
+        await setDoc(doc(db, "parents", currentUser.uid), data, { merge: true });
+        parentProfile.name = name;
+        if (pending !== undefined) parentProfile.photo = pending ? pending.photo : null;
+        renderParent();
+      } else {
+        const code = editTarget.code;
+        if (name !== childName(code)) {
+          await updateDoc(doc(db, "devices", code), { childName: name });
+        }
+        if (pending !== undefined) {
+          await setDoc(doc(db, "childPhotos", code), {
+            photo: pending ? pending.photo : null,
+            thumb: pending ? pending.thumb : null,
+            photoInfo: pending ? pending.info : null
+          });
+          childPhotos[code] = pending ? { photo: pending.photo, thumb: pending.thumb } : null;
+        }
+        const c = children.find(x => x.code === code);
+        if (c) c.name = name;
+        renderKids();
+        renderChildMenu();
+        updateLocationUI();
+        if (code === currentCode) $("controlsChild").textContent = name;
+      }
+      closeSheets();
+      toast("Profile saved");
+    } catch (e) {
+      toast("Could not save. Check the Firestore rules.");
+    }
+    $("psSave").disabled = false;
+  });
+
   // ===================== INSTALL (PWA) =====================
   let installPrompt = null;
   window.addEventListener("beforeinstallprompt", (e) => {
@@ -1214,10 +2946,13 @@
 
   // Refresh "time ago" texts every 30 seconds
   setInterval(() => {
-    updateGreeting();
     updateQuick();
     updateLocationUI();
     renderKids();
+    renderStatus();
+    renderSchedule();
+    renderRequests();
+    if (sosActive) $("sosBannerTime").textContent = timeAgo(sosActive.time);
   }, 30000);
 </script>
 </body>
