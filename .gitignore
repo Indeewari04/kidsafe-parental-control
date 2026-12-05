@@ -11,3 +11,4 @@ child-app/build/
 child-app/app/build/
 child-app/.gradle/
 child-app/local.properties
+.firebase/
